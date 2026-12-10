@@ -1,0 +1,7 @@
+dist/
+__pycache__/
+*.pyc
+data/raw/
+node_modules/
+.wrangler/
+.dev.vars

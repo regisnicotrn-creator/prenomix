@@ -1,0 +1,175 @@
+{
+  "nom": "Prénomix",
+  "slogan": "Trouvez le prénom qui vous ressemble.",
+  "url": "https://www.prenomix.fr",
+  "editeur": {
+    "nom": "[À COMPLÉTER : votre nom ou raison sociale]",
+    "statut": "[À COMPLÉTER]",
+    "email": "contact@prenomix.fr",
+    "adresse": "[À COMPLÉTER]",
+    "directeur_publication": "[À COMPLÉTER]",
+    "hebergeur": "Cloudflare, Inc. – 101 Townsend St, San Francisco, CA 94107, États-Unis"
+  },
+  "publicite": {
+    "_aide": "Passez 'actif' à true UNIQUEMENT après acceptation par la régie. cmp : 'google' (message Google) ou 'integre'.",
+    "actif": false,
+    "regie": "adsense",
+    "adsense_client": "ca-pub-XXXXXXXXXXXXXXXX",
+    "emplacements": {
+      "milieu_contenu": "0000000001",
+      "apres_resultat": "0000000002"
+    },
+    "cmp": "google"
+  },
+  "mesure_audience": {
+    "_aide": "'pm' (votre serveur pm-analytics : code = identifiant du site, url = adresse du serveur), 'goatcounter' (code = sous-domaine) ou 'cloudflare' (token).",
+    "outil": "aucun",
+    "code": "",
+    "token": "",
+    "url": ""
+  },
+  "partenaires": {
+    "_aide": "Les offres n’apparaissent que si affiliation.actif ET l’offre actif sont à true et que le lien existe. 'contextes' = pages où l’offre s’affiche : prenom, accueil, favoris, choisir, quiz, creer, liste, comparer, departement, guide.",
+    "liste": [
+      {
+        "id": "liste-naissance",
+        "actif": false,
+        "reseau": "lien",
+        "url": "",
+        "contextes": [
+          "prenom",
+          "accueil",
+          "favoris",
+          "guide",
+          "quiz"
+        ],
+        "titre": "Préparer l’arrivée de bébé",
+        "texte": "Créez une liste de naissance et partagez-la avec vos proches.",
+        "bouton": "Créer ma liste de naissance"
+      },
+      {
+        "id": "vetements-brodes",
+        "actif": false,
+        "reseau": "amazon",
+        "url": "",
+        "contextes": [
+          "prenom",
+          "favoris",
+          "choisir",
+          "creer"
+        ],
+        "titre": "Un cadeau avec le prénom",
+        "texte": "Body, doudou, bavoir ou cadre personnalisés avec le prénom de bébé.",
+        "bouton": "Idées cadeaux personnalisés",
+        "recherche": "cadeau naissance personnalisé prénom"
+      },
+      {
+        "id": "faire-part",
+        "actif": false,
+        "reseau": "lien",
+        "url": "",
+        "contextes": [
+          "choisir",
+          "favoris",
+          "quiz",
+          "guide"
+        ],
+        "titre": "Annoncer la naissance",
+        "texte": "Faire-part de naissance personnalisables, livrés chez vous.",
+        "bouton": "Créer mon faire-part"
+      },
+      {
+        "id": "livre-prenoms",
+        "actif": false,
+        "reseau": "amazon",
+        "url": "",
+        "contextes": [
+          "liste",
+          "comparer",
+          "creer",
+          "departement"
+        ],
+        "titre": "Un livre pour choisir",
+        "texte": "Dictionnaires et guides pour explorer les prénoms en famille.",
+        "bouton": "Voir les livres de prénoms",
+        "recherche": "livre dictionnaire des prénoms"
+      },
+      {
+        "id": "bijou-prenom",
+        "actif": false,
+        "reseau": "amazon",
+        "url": "",
+        "contextes": [
+          "prenom",
+          "quiz",
+          "creer"
+        ],
+        "titre": "Un bijou avec son prénom",
+        "texte": "Gourmette ou collier gravé : un souvenir à garder.",
+        "bouton": "Voir les bijoux gravés",
+        "recherche": "gourmette bébé gravée prénom"
+      },
+      {
+        "id": "puericulture",
+        "actif": false,
+        "reseau": "amazon",
+        "url": "",
+        "contextes": [
+          "guide",
+          "accueil"
+        ],
+        "titre": "Les essentiels de puériculture",
+        "texte": "Lit, poussette, siège-auto, babyphone : comparez avant d’acheter.",
+        "bouton": "Voir les essentiels",
+        "recherche": "puériculture essentiels naissance"
+      },
+      {
+        "id": "doudou",
+        "actif": false,
+        "reseau": "amazon",
+        "url": "",
+        "contextes": [
+          "guide",
+          "prenom"
+        ],
+        "titre": "Un doudou pour la naissance",
+        "texte": "Doudous et peluches douces, adaptés dès la naissance.",
+        "bouton": "Voir les doudous",
+        "recherche": "doudou naissance"
+      },
+      {
+        "id": "liste-hopital",
+        "actif": false,
+        "reseau": "amazon",
+        "url": "",
+        "contextes": [
+          "guide",
+          "favoris"
+        ],
+        "titre": "Valise de maternité",
+        "texte": "Tout pour la valise : body, pyjamas, gigoteuse, trousse de toilette.",
+        "bouton": "Préparer la valise",
+        "recherche": "valise maternité bébé"
+      }
+    ]
+  },
+  "prenoms": {
+    "seuil_indexation": 500
+  },
+  "affiliation": {
+    "_aide": "1) Passez 'actif' à true. 2) Pour Amazon : indiquez votre identifiant Partenaires (ex. monsite-21) dans amazon_tag, les liens de recherche sont construits automatiquement. 3) Pour un autre réseau (Awin, Effiliation, Tradedoubler, Cdiscount…) : collez votre lien affilié dans 'url' de chaque offre et passez l'offre 'actif' à true. Les liens sont toujours marqués rel=sponsored et signalés comme partenaires.",
+    "actif": false,
+    "amazon_tag": "",
+    "mention": "Liens partenaires : si vous achetez via l’un d’eux, nous pouvons toucher une commission, sans frais supplémentaires pour vous. Cela ne change ni nos classements, ni nos contenus."
+  },
+  "comptes": {
+    "_aide": "Comptes utilisateurs (API dans functions/). 'actif' : true pour afficher la connexion. google_client_id : identifiant client OAuth Web créé dans Google Cloud Console (laisser vide = pas de bouton Google). Les secrets (clé e-mail Resend) se règlent dans Cloudflare, jamais ici.",
+    "actif": true,
+    "google_client_id": ""
+  },
+  "android": {
+    "_aide": "Pour l'application Play Store (TWA) : package = identifiant de l'appli (ex. fr.prenomix.app) ; sha256 = empreinte(s) SHA-256 du certificat de signature, séparées par des virgules. Si les deux sont remplis, le fichier /.well-known/assetlinks.json est créé au build.",
+    "package": "fr.prenomix.app",
+    "sha256": ""
+  }
+}
