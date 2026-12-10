@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Explorer','explorer/')]) }}
+<div class="wrap section">
+  <h1>Explorer les prénoms</h1>
+  <p class="lead">Tous les prénoms, affichés en direct. Réglez les critères dans le panneau de droite.</p>
+  <div class="xlayout">
+    <div class="xmain">
+      <div class="xbar">
+        <input id="x-q" type="search" placeholder="Chercher : Ma, ine, lou…" autocomplete="off" aria-label="Chercher dans la liste">
+        <select id="x-o" aria-label="Trier par"><option value="rr">Plus populaires récemment</option><option value="n">Plus populaires depuis 1900</option><option value="az">Ordre alphabétique</option><option value="up">Plus forte hausse</option><option value="rare">Les plus rares</option></select>
+        <button type="button" class="btn small" id="f-open">Filtres <b id="f-n" hidden>0</b></button>
+      </div>
+      <p id="x-count" class="muted" style="margin:.8rem 0 .5rem" aria-live="polite">Chargement des prénoms…</p>
+      <ul class="namegrid" id="x-list"></ul>
+      <div class="pager"><button type="button" class="btn" id="x-more" hidden>Voir plus</button></div>
+      {{ m.ad('milieu_contenu') }}
+    </div>
+    <aside class="xside" id="filters" aria-label="Critères de recherche">
+      <div class="xside-in">
+        <div class="xside-h"><h2>Critères</h2><button type="button" class="menu-close" id="f-close" aria-label="Fermer les critères">✕</button></div>
+        <fieldset><legend>Pour qui ?</legend><div class="chips" data-group="g" data-multi="0">
+          <button type="button" class="chip girl" data-v="f" aria-pressed="false">Une fille</button><button type="button" class="chip boy" data-v="m" aria-pressed="false">Un garçon</button><button type="button" class="chip mix" data-v="x" aria-pressed="false">Mixte</button></div></fieldset>
+        <fieldset><legend>Courant ou rare ?</legend><div class="chips" data-group="ra" data-multi="1">
+          <button type="button" class="chip" data-v="tres-courant" aria-pressed="false">Très courant</button><button type="button" class="chip" data-v="courant" aria-pressed="false">Courant</button><button type="button" class="chip" data-v="peu-courant" aria-pressed="false">Peu courant</button><button type="button" class="chip" data-v="rare" aria-pressed="false">Rare</button><button type="button" class="chip" data-v="tres-rare" aria-pressed="false">Très rare</button></div></fieldset>
+        <fieldset><legend>Numérologie (chiffre du prénom)</legend><div class="chips" data-group="nu" data-multi="1">
+          {% for n in [1,2,3,4,5,6,7,8,9,11,22,33] %}<button type="button" class="chip" data-v="{{ n }}" aria-pressed="false">{{ n }}</button>{% endfor %}</div>
+          <p class="muted" style="font-size:.8rem;margin:.3rem 0 0">Ex. 6 : protecteur. <a href="{{ url('numerologie/') }}">Voir le sens des chiffres</a></p></fieldset>
+        <fieldset><legend>Style</legend><div class="chips" data-group="st" data-multi="1">
+          <button type="button" class="chip" data-v="i" aria-pressed="false">Intemporel</button><button type="button" class="chip" data-v="r" aria-pressed="false">Rétro</button><button type="button" class="chip" data-v="n" aria-pressed="false">Nouveau</button><button type="button" class="chip" data-v="t" aria-pressed="false">Tendance</button><button type="button" class="chip" data-v="co" aria-pressed="false">Composé</button><button type="button" class="chip" data-v="fiche" aria-pressed="false">Avec fiche rédigée</button></div></fieldset>
+        <fieldset><legend>Tendance</legend><div class="chips" data-group="tr" data-multi="0"><button type="button" class="chip" data-v="hausse" aria-pressed="false">↗ En hausse</button><button type="button" class="chip" data-v="stable" aria-pressed="false">→ Stable</button><button type="button" class="chip" data-v="baisse" aria-pressed="false">↘ En baisse</button></div></fieldset>
+        <div class="field"><label for="x-or">Origine</label><select id="x-or"><option value="">Toutes</option>{% for k, v in ORI.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+        <div class="field"><label for="x-i">Initiale</label><select id="x-i"><option value="">Toutes</option>{% for L in letters %}<option>{{ L }}</option>{% endfor %}</select></div>
+        <div class="field"><label for="x-l">Longueur</label><select id="x-l"><option value="">Toutes</option><option value="4">4 lettres ou moins</option><option value="5-6">5 à 6 lettres</option><option value="7-8">7 à 8 lettres</option><option value="9">9 lettres ou plus</option></select></div>
+        <div class="field"><label for="x-s">Syllabes</label><select id="x-s"><option value="">Toutes</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4 ou plus</option></select></div>
+        <p><button type="button" class="btn ghost small" id="x-reset">Tout effacer</button> <button type="button" class="btn small" id="x-save">☆ Enregistrer</button></p>
+        <button type="button" class="btn sun" id="f-apply">Voir les <span id="f-count">résultats</span></button>
+      </div>
+    </aside>
+  </div>
+</div>
+<div class="tray" id="tray" hidden><span id="tray-n">0</span> à comparer <a class="btn sun small" id="tray-go" href="#">Comparer</a><button type="button" class="btn ghost small" id="tray-clear">Vider</button></div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/explorer.js') }}" defer></script>{% endblock %}

@@ -1,0 +1,30 @@
+{% macro ico(n, c='') %}<svg class="i {{ c }}" aria-hidden="true" focusable="false"><use href="#i-{{ n }}"/></svg>{% endmacro %}
+{% macro ncard(x) %}
+{% set lv = {'tres-courant': 5, 'courant': 4, 'peu-courant': 3, 'rare': 2, 'tres-rare': 1, 'disparu': 1}[x.ra] %}
+<li class="ncard {{ GENRE[x.g][1] }}">
+  <span class="ni" aria-hidden="true">{{ x.d[0] }}</span>
+  <a class="nm" href="{{ pname_url(x.s) }}">{{ x.d }}</a>
+  <small>{{ GENRE[x.g][0]|replace('Prénom de ', '')|replace('Prénom ', '')|replace('Plutôt un prénom de ', 'plutôt ')|capitalize }}{% if x.tr == 'hausse' %} · ↗{% elif x.tr == 'baisse' %} · ↘{% endif %}</small>
+  <span class="meter" title="{{ RARETE[x.ra] }}"><i style="--on:{{ lv }}"></i><em>{{ RARETE[x.ra] }}</em></span>
+  <button type="button" class="fav" data-fav="{{ x.s }}" aria-pressed="false" aria-label="Ajouter {{ x.d }} aux favoris">{{ m.ico('heart') }}</button>
+</li>
+{% endmacro %}
+{% macro ad(key) %}{% if site.publicite.actif %}<aside class="ad" data-slot="{{ site.publicite.emplacements[key] }}" aria-label="Publicité"></aside>{% endif %}{% endmacro %}
+{% macro partner(ctx) %}
+{% set items = site.partenaires.liste %}
+{% set here = [] %}{% for p in items if ctx in p.contextes %}{% if here.append(p) %}{% endif %}{% endfor %}
+{% if here %}
+<aside class="partner" aria-label="Idées pour bébé (liens partenaires)">
+  <p class="partner-h"><b>{{ here[0].titre if here|length == 1 else 'Pour préparer l’arrivée de bébé' }}</b> <span class="aff-tag">Lien partenaire</span></p>
+  <ul class="partner-list">{% for p in here %}<li><a href="{{ p.url }}" rel="sponsored nofollow noopener" target="_blank" data-aff="{{ p.id }}"><b>{{ p.bouton }}</b><span>{{ p.texte }}</span></a></li>{% endfor %}</ul>
+  <small>{{ site.affiliation.mention }}</small>
+</aside>
+{% endif %}
+{% endmacro %}
+{% macro crumbs(items) %}
+<nav class="crumbs wrap" aria-label="Fil d’Ariane">{% for t, u in items %}{% if not loop.last %}<a href="{{ url(u) }}">{{ t }}</a> / {% else %}<span aria-current="page">{{ t }}</span>{% endif %}{% endfor %}</nav>
+{% endmacro %}
+{% macro finder(ph='Tapez un prénom…') %}
+<div class="finder" data-finder><label class="sr" for="fi-{{ ph|length }}" style="position:absolute;left:-999px">Rechercher un prénom</label><input id="fi-{{ ph|length }}" type="search" placeholder="{{ ph }}" autocomplete="off" role="combobox" aria-expanded="false"><div class="ac" hidden></div></div>
+{% endmacro %}
+{% macro list(lst) %}<ul class="namegrid">{% for x in lst %}{{ ncard(x) }}{% endfor %}</ul>{% endmacro %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Listes','liste/'),(ti,'liste/')]) }}
+<div class="wrap section">
+  <h1>{{ ti }}</h1><p class="lead">{{ de }}</p>
+  {{ m.list(lst[:30]) }}
+  {{ m.ad('milieu_contenu') }}
+  {% if lst|length > 30 %}{{ m.list(lst[30:]) }}{% endif %}
+  <h2>Autres listes</h2>
+  <div class="chips">{% for l in lists %}<a class="chip" href="{{ url('liste/' ~ l[0] ~ '/') }}">{{ l[1] }}</a>{% endfor %}</div>
+  {{ m.partner('liste') }}
+</div>
+{% endblock %}

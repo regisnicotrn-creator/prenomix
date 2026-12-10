@@ -1,0 +1,26 @@
+{
+  "packageId": "fr.prenomix.app",
+  "host": "www.prenomix.fr",
+  "name": "Prénomix : prénom de bébé",
+  "launcherName": "Prénomix",
+  "display": "standalone",
+  "themeColor": "#6c4cf1",
+  "navigationColor": "#f6f5fb",
+  "backgroundColor": "#f6f5fb",
+  "enableNotifications": false,
+  "startUrl": "/?source=pwa",
+  "iconUrl": "https://www.prenomix.fr/assets/icon-512.png",
+  "maskableIconUrl": "https://www.prenomix.fr/assets/icon-maskable-512.png",
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "signingKey": { "path": "./prenomix.keystore", "alias": "prenomix" },
+  "fallbackType": "customtabs",
+  "webManifestUrl": "https://www.prenomix.fr/manifest.webmanifest",
+  "shortcuts": [
+    { "name": "Jeu à deux ou seul", "short_name": "Jeu", "url": "/choisir/" },
+    { "name": "Quiz", "short_name": "Quiz", "url": "/quiz/" },
+    { "name": "Mon espace", "short_name": "Espace", "url": "/mon-espace/" }
+  ],
+  "isChromeOSOnly": false,
+  "isMetaQuest": false
+}

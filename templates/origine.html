@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Origines','origine/'),(short,'origine/' ~ ok ~ '/')]) }}
+<div class="wrap section">
+  <h1>Prénoms d’origine {{ short|lower }}</h1>
+  <p class="lead">{{ nsub|nb }} prénoms d’origine {{ short|lower }} dans notre base, classés par popularité sur les 10 dernières années. {% if fil %}{{ fil[0].d }}{% endif %}{% if gar %} et {{ gar[0].d }}{% endif %} sont les plus donnés.</p>
+  {% if fil %}<h2>Prénoms de fille</h2>{{ m.list(fil) }}{% endif %}
+  {{ m.ad('milieu_contenu') }}
+  {% if gar %}<h2>Prénoms de garçon</h2>{{ m.list(gar) }}{% endif %}
+  {% if mix %}<h2>Prénoms mixtes</h2>{{ m.list(mix) }}{% endif %}
+  <p><a class="btn" href="{{ url('explorer/') }}?o={{ ok }}">Affiner avec les filtres</a> <a class="btn ghost" href="{{ url('origine/') }}">Toutes les origines</a></p>
+</div>
+{% endblock %}

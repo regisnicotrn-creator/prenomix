@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Listes','liste/')]) }}
+<div class="wrap section">
+  <h1>Listes de prénoms</h1><p class="lead">Des sélections prêtes à parcourir, mises à jour avec le fichier de l’Insee.</p>
+  <div class="tiles">{% for l in lists %}<a class="tile" href="{{ url('liste/' ~ l[0] ~ '/') }}"><h3>{{ l[1] }}</h3><p>{{ l[2] }}</p></a>{% endfor %}</div>
+  <h2>Par initiale</h2>
+  <div class="chips">{% for L in letters %}<a class="chip" href="{{ url('initiale/' ~ L|lower ~ '/') }}">{{ L }}</a>{% endfor %}</div>
+</div>
+{% endblock %}

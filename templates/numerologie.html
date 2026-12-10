@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Numérologie','numerologie/')]) }}
+<div class="wrap section">
+  <h1>Numérologie du prénom et du nom complet</h1>
+  <p class="lead">Chaque lettre vaut un chiffre. Entrez un <b>prénom</b> et, si vous voulez, un <b>nom de famille</b> : vous obtenez le chiffre du prénom, celui du nom et celui du nom complet, avec leur pierre. C’est ludique et sans valeur scientifique.</p>
+  <div class="tool">
+    <div class="panel"><div class="field"><label for="n-p">Prénom</label><input id="n-p" type="text" placeholder="Camille" autocomplete="off"></div><div class="field"><label for="n-n">Nom de famille</label><input id="n-n" type="text" placeholder="Dupont" autocomplete="off"></div></div>
+    <div class="panel" id="n-out" aria-live="polite"><p class="muted">Tapez un prénom.</p></div>
+  </div>
+  <h2>Comment on trouve le chiffre d’un prénom</h2>
+  <div class="panel">
+    <ol class="steps">
+      <li><b>Chaque lettre vaut un chiffre</b> (table pythagoricienne) :
+        <div class="ltable">{% for n, L in [(1,'A J S'),(2,'B K T'),(3,'C L U'),(4,'D M V'),(5,'E N W'),(6,'F O X'),(7,'G P Y'),(8,'H Q Z'),(9,'I R')] %}<div><b>{{ n }}</b><span>{{ L }}</span></div>{% endfor %}</div></li>
+      <li><b>On additionne</b> les valeurs de toutes les lettres du prénom.</li>
+      <li><b>On réduit</b> en additionnant les chiffres du total jusqu’à n’en garder qu’un, sauf <b>11, 22 et 33</b> (« nombres maîtres ») qu’on conserve.</li>
+    </ol>
+    <p><b>Exemple, MARIE :</b> M(4) + A(1) + R(9) + I(9) + E(5) = 28, puis 2 + 8 = 10, puis 1 + 0 = <b>1</b>.</p>
+    <p class="muted">Sans les accents : É compte comme E. En ne comptant que les voyelles, on obtient le chiffre de l’âme ; avec les consonnes, celui de la personnalité extérieure.</p>
+  </div>
+  <h2>Ce que signifient les chiffres, et leur pierre</h2>
+  <div class="numlist">
+    {% for k, v in NUMS %}<article class="numcard"><div class="n">{{ k }}</div><div><h3>{{ v.trait }}</h3><p class="chips-line">{% for w in v.mots %}<span class="tag">{{ w }}</span>{% endfor %}</p><p>{{ v.resume }}</p><p class="stone"><span aria-hidden="true">💎</span> <b>{{ v.pierre }}</b> : {{ v.pvertu }}.</p></div></article>{% endfor %}
+  </div>
+  <p class="muted">Pour les chiffres 1 à 8, les pierres suivent la correspondance publiée par <a href="https://paulettequincaillerie.com/blogs/le-blog-de-paulette/signification-prenom-et-pierres-ideales" rel="nofollow noopener" target="_blank">Paulette Quincaillerie</a> ; pour 9, 11, 22 et 33, c’est un choix de notre part. Les textes sont rédigés par nos soins. Numérologie et lithothérapie sont des traditions symboliques, sans valeur scientifique.</p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/tools.js') }}" defer></script>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Départements','departement/')]) }}
+<div class="wrap section">
+  <h1>Les prénoms par département</h1>
+  <p class="lead">Depuis 2000, les prénoms ne se donnent pas partout pareil : certains sont plus fréquents dans le Nord, d’autres sur la côte atlantique ou outre-mer. Choisissez un département.</p>
+  <ul class="deptgrid">{% for code, nom, tot in dlist %}<li><a href="{{ url('departement/' ~ code ~ '/') }}"><b>{{ nom }}</b><small>{{ code }} · {{ tot|nb }} naissances</small></a></li>{% endfor %}</ul>
+  <p class="muted" style="margin-top:1.2rem">Source : Insee, fichier des prénoms, naissances de 2000 à 2024 par département de naissance. Les prénoms donnés à moins de 3 enfants dans un département et une année sont masqués par l’Insee. La Corse n’apparaît pas dans le fichier utilisé.</p>
+</div>
+{% endblock %}

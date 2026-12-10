@@ -1,0 +1,43 @@
+# Numérologie pythagoricienne : textes rédigés pour Prénomix (reformulation de l'interprétation courante).
+# Table des lettres (A=1 … I=9, puis on recommence) ; somme des lettres du prénom, réduite en additionnant les chiffres
+# jusqu'à un chiffre, sauf 11, 22 et 33 (« nombres maîtres ») qui sont conservés.
+# Pierres : 1 à 8 d'après la correspondance publiée par Paulette Quincaillerie ; 9, 11, 22 et 33 : choix éditorial
+# (la source ne propose pas de pierre distincte pour ces nombres).
+NUM = {
+ 1: dict(trait="Meneur", mots=["indépendant", "déterminé", "pionnier"], pierre="Aventurine", pvertu="le courage et l’élan",
+         resume="Le 1 est le chiffre de ceux qui ouvrent la voie. On y associe l’indépendance, l’initiative et la confiance en soi.",
+         forces="Esprit d’initiative, volonté, franchise.", vigil="Une tendance à vouloir tout décider seul."),
+ 2: dict(trait="Diplomate", mots=["sensible", "attentif", "conciliant"], pierre="Pierre de lune", pvertu="l’intuition et l’équilibre émotionnel",
+         resume="Le 2 est le chiffre de la relation. On y associe l’écoute, la douceur et le sens du compromis.",
+         forces="Empathie, fiabilité, art de rapprocher les gens.", vigil="Une sensibilité qui peut rendre hésitant."),
+ 3: dict(trait="Créatif", mots=["expressif", "optimiste", "sociable"], pierre="Améthyste", pvertu="la créativité et la clarté d’esprit",
+         resume="Le 3 est le chiffre de l’expression. On y associe l’imagination, l’humour et le plaisir d’échanger.",
+         forces="Créativité, communication, bonne humeur.", vigil="Une dispersion possible quand tout l’intéresse."),
+ 4: dict(trait="Bâtisseur", mots=["fiable", "méthodique", "persévérant"], pierre="Agate", pvertu="la stabilité et la concentration",
+         resume="Le 4 est le chiffre des fondations. On y associe le sérieux, l’organisation et le goût du travail bien fait.",
+         forces="Constance, sens pratique, loyauté.", vigil="Une prudence qui peut tourner à la rigidité."),
+ 5: dict(trait="Aventurier", mots=["libre", "curieux", "adaptable"], pierre="Grenat", pvertu="le dynamisme et la confiance en voyage",
+         resume="Le 5 est le chiffre du mouvement. On y associe la curiosité, le goût du changement et un besoin de liberté.",
+         forces="Adaptabilité, curiosité, énergie.", vigil="Une impatience face à la routine."),
+ 6: dict(trait="Protecteur", mots=["attentionné", "responsable", "chaleureux"], pierre="Émeraude", pvertu="l’amour et l’harmonie",
+         resume="Le 6 est le chiffre du foyer. On y associe le soin des autres, la responsabilité et le sens de la famille.",
+         forces="Générosité, sens du devoir, douceur.", vigil="Une propension à se sacrifier pour les autres."),
+ 7: dict(trait="Penseur", mots=["réfléchi", "intuitif", "discret"], pierre="Lapis-lazuli", pvertu="la sagesse et la réflexion",
+         resume="Le 7 est le chiffre de la quête intérieure. On y associe l’analyse, l’intuition et le besoin de calme.",
+         forces="Esprit d’analyse, profondeur, indépendance d’esprit.", vigil="Un goût de la solitude qui peut isoler."),
+ 8: dict(trait="Ambitieux", mots=["déterminé", "organisé", "entreprenant"], pierre="Pyrite", pvertu="l’énergie et l’endurance",
+         resume="Le 8 est le chiffre de la réussite. On y associe l’ambition, l’autorité naturelle et le sens des affaires.",
+         forces="Persévérance, leadership, sens des responsabilités.", vigil="Une exigence qui peut devenir dure."),
+ 9: dict(trait="Généreux", mots=["idéaliste", "compatissant", "ouvert"], pierre="Quartz rose", pvertu="la tendresse et la compassion",
+         resume="Le 9 est le chiffre de l’accomplissement. On y associe la générosité, l’idéalisme et le sens de la justice.",
+         forces="Altruisme, ouverture, imagination.", vigil="Une tendance à s’oublier au profit des causes."),
+ 11: dict(trait="Inspiré", mots=["intuitif", "sensible", "visionnaire"], pierre="Labradorite", pvertu="l’intuition et l’inspiration",
+         resume="Le 11 est un « nombre maître ». On lui associe une grande sensibilité et une intuition forte, comme un 2 amplifié.",
+         forces="Inspiration, intuition, charisme discret.", vigil="Une hypersensibilité qui peut épuiser."),
+ 22: dict(trait="Grand bâtisseur", mots=["visionnaire", "concret", "ambitieux"], pierre="Rubis", pvertu="la force et la détermination",
+         resume="Le 22 est un « nombre maître ». On l’appelle le bâtisseur : il transforme de grandes idées en réalisations concrètes.",
+         forces="Vision, sens pratique, endurance.", vigil="Des attentes très hautes envers soi."),
+ 33: dict(trait="Guide bienveillant", mots=["dévoué", "inspirant", "protecteur"], pierre="Diamant", pvertu="la clarté et la pureté",
+         resume="Le 33 est un « nombre maître », très rare. On lui associe le dévouement et l’envie d’aider et d’éclairer les autres.",
+         forces="Bienveillance, pédagogie, grande générosité.", vigil="Une charge émotionnelle lourde à porter."),
+}

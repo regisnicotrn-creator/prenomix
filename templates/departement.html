@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Départements','departement/'),(dn,'departement/' ~ code ~ '/')]) }}
+<div class="wrap section">
+  <h1>Prénoms les plus donnés {{ dprep }}</h1>
+  <p class="lead">{{ tot|nb }} naissances enregistrées {{ dprep }} entre 2000 et 2024. Voici les prénoms les plus donnés, puis ceux qui y sont plus fréquents que dans le reste de la France.</p>
+  <div class="cols">
+    <section><h2 style="margin-top:0">Filles</h2><ol class="rank">{% for r in fil %}<li><a href="{{ pname_url(r.z.s) }}">{{ r.z.d }}</a><span class="num">{{ r.v|nb }}</span></li>{% endfor %}</ol></section>
+    <section><h2 style="margin-top:0">Garçons</h2><ol class="rank">{% for r in gar %}<li><a href="{{ pname_url(r.z.s) }}">{{ r.z.d }}</a><span class="num">{{ r.v|nb }}</span></li>{% endfor %}</ol></section>
+  </div>
+  {% if loc %}
+  <h2>Des prénoms plus fréquents {{ dprep }} qu’ailleurs</h2>
+  <p class="muted">Le rapport compare la fréquence locale à la moyenne nationale : « × 3 » veut dire trois fois plus fréquent.</p>
+  <ul class="namegrid">{% for r in loc %}<li class="ncard {{ GENRE[r.z.g][1] }}"><span class="ni" aria-hidden="true">{{ r.z.d[0] }}</span><a class="nm" href="{{ pname_url(r.z.s) }}">{{ r.z.d }}</a><small>× {{ r.i|string|replace('.', ',') }} · {{ r.v|nb }} naissances</small></li>{% endfor %}</ul>
+  {% endif %}
+  {{ m.ad('milieu_contenu') }}
+  {{ m.partner('departement') }}
+  <p><a class="btn ghost" href="{{ url('departement/') }}">Voir tous les départements</a> <a class="btn" href="{{ url('explorer/') }}">Explorer les prénoms</a></p>
+</div>
+{% endblock %}

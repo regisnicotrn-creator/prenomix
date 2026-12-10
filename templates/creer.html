@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Créer un prénom','creer/')]) }}
+<div class="wrap section">
+  <h1>Créer un prénom original</h1>
+  <p class="lead">Répondez à quelques questions : le générateur invente des prénoms <b>absents de notre base</b>, prononçables et dans l’esprit que vous choisissez. Gardez ceux qui vous plaisent.</p>
+  <div class="tool">
+    <div class="panel" id="cr-form">
+      <fieldset><legend>Pour qui ?</legend><div class="chips" data-group="g"><button type="button" class="chip girl" data-v="f" aria-pressed="false">Une fille</button><button type="button" class="chip boy" data-v="m" aria-pressed="false">Un garçon</button><button type="button" class="chip mix" data-v="x" aria-pressed="false">Peu importe</button></div></fieldset>
+      <fieldset><legend>Quelle ambiance ?</legend><div class="chips" data-group="amb">
+        <button type="button" class="chip" data-v="doux" aria-pressed="false">🌸 Doux et lumineux</button>
+        <button type="button" class="chip" data-v="fort" aria-pressed="false">🔥 Affirmé</button>
+        <button type="button" class="chip" data-v="nature" aria-pressed="false">🌿 Nature et ciel</button>
+        <button type="button" class="chip" data-v="retro" aria-pressed="false">🕰️ Rétro</button>
+        <button type="button" class="chip" data-v="actuel" aria-pressed="false">⚡ Très actuel</button></div></fieldset>
+      <fieldset><legend>Quelle longueur ?</legend><div class="chips" data-group="len">
+        <button type="button" class="chip" data-v="c" aria-pressed="false">Court (3 à 4 lettres)</button>
+        <button type="button" class="chip" data-v="m" aria-pressed="false">Moyen (5 à 6)</button>
+        <button type="button" class="chip" data-v="l" aria-pressed="false">Long (7 et plus)</button></div></fieldset>
+      <div class="field"><label for="cr-o">Inspiré d’une origine (facultatif)</label><select id="cr-o"><option value="">Aucune en particulier</option></select></div>
+      <div class="field"><label for="cr-s">Commence par (facultatif)</label><input id="cr-s" type="text" maxlength="6" placeholder="ex. Mél" autocomplete="off"></div>
+      <div class="field"><label for="cr-e">Se termine par (facultatif)</label><input id="cr-e" type="text" maxlength="5" placeholder="ex. ia" autocomplete="off"></div>
+      <div class="field"><label for="cr-b">Mélanger avec des prénoms que vous aimez (facultatif)</label><input id="cr-b" type="text" maxlength="60" placeholder="ex. Camille, Gabriel" autocomplete="off"></div>
+      <p><button type="button" class="btn sun" id="cr-go">Inventer des prénoms</button></p>
+    </div>
+    <div>
+      <div id="cr-out" aria-live="polite"><p class="muted">Choisissez vos critères, puis lancez le générateur. Aucun critère n’est obligatoire.</p></div>
+      <div id="cr-keep" class="panel" hidden><h2 style="margin:0 0 .6rem;font-size:1.3rem">Mes créations gardées</h2><div id="cr-kept"></div><p><button type="button" class="btn ghost small" id="cr-clear">Tout retirer</button></p></div>
+    </div>
+  </div>
+  {{ m.partner('creer') }}
+  <div class="callout"><b>Avant d’adopter un prénom inventé.</b> Il n’existe pas dans notre base (au moins 60 naissances depuis 1900) mais il peut exister ailleurs. En France, l’officier d’état civil peut signaler au procureur un prénom contraire à l’intérêt de l’enfant. Testez-le avec <a href="{{ url('test-nom/') }}">votre nom de famille</a> et dites-le à voix haute.</div>
+  <p class="muted" style="font-size:.92rem">Comment ça marche : le générateur apprend les enchaînements de lettres de prénoms réels (genre, époque, origine choisis), puis assemble de nouvelles combinaisons. Les résultats sont des suggestions, pas des prénoms validés.</p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/creer.js') }}" defer></script>{% endblock %}

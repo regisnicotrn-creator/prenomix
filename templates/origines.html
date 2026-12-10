@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Origines','origine/')]) }}
+<div class="wrap section">
+  <h1>Prénoms par origine</h1>
+  <p class="lead">Latine, hébraïque, arabe, celtique… Choisissez une origine pour voir les prénoms correspondants, classés par popularité.</p>
+  <div class="tiles">{% for ok, short, olab, n in orig %}<a class="tile" href="{{ url('origine/' ~ ok ~ '/') }}"><h3>{{ short }}</h3><p>{{ n|nb }} prénoms</p></a>{% endfor %}</div>
+  <div class="callout">L’origine affichée est l’étymologie la plus usuelle. Beaucoup de prénoms ont plusieurs origines possibles : quand elle est discutée, nous préférons ne pas trancher. <a href="{{ url('methode/') }}">En savoir plus</a>.</div>
+</div>
+{% endblock %}

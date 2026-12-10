@@ -1,0 +1,81 @@
+{%- import "_m.html" as m with context -%}
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description|truncate(160, False, '…', 8) }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta name="robots" content="{% if noindex %}noindex,follow{% else %}index,follow,max-image-preview:large{% endif %}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{{ site.nom }}"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="{{ title }}"><meta property="og:description" content="{{ description|truncate(160, False, '…', 8) }}"><meta property="og:url" content="{{ canonical }}"><meta property="og:image" content="{{ site.url }}/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#6c4cf1"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+<link rel="manifest" href="{{ url('manifest.webmanifest') if not preview else '#' }}">
+<link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+<link rel="preload" href="{{ asset('fonts/gabarito.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ asset('fonts/figtree.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset('css/site.css') }}">
+<link rel="stylesheet" href="{{ asset('css/bento.css') }}">
+<script type="application/json" id="px-boot">{{ {"root": root, "preview": preview, "cfg": cfg}|tojson }}</script>
+{% for j in jsonld %}<script type="application/ld+json">{{ j|tojson }}</script>
+{% endfor %}
+</head>
+<body>
+{% include "_icons.html" %}
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="head"><div class="wrap">
+  <a class="logo" href="{{ url('') }}" aria-label="{{ site.nom }}, accueil"><i>P</i><span class="lw" aria-hidden="true">{% set lc = ['#ffc43d','#ff9cc8','#8fcbff','#8fe6c6','#b9a8ff','#ff9b8f','#ffc43d','#8fcbff'] %}{% for c in site.nom %}<b style="--i:{{ loop.index0 }};--c:{{ lc[loop.index0 % 8] }};--r:{{ [-5,4,-3,5,-4,3,-5,4][loop.index0 % 8] }}deg">{{ c }}</b>{% endfor %}</span></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="{{ url('explorer/') }}" {% if section == 'explorer' %}aria-current="page"{% endif %}>Explorer</a>
+    <a href="{{ url('comparer/') }}" {% if section == 'comparer' %}aria-current="page"{% endif %}>Comparer</a>
+    <a href="{{ url('choisir/') }}" {% if section == 'choisir' %}aria-current="page"{% endif %}>Jeu &amp; quiz</a>
+    <a class="fav-link" href="{{ url('mon-espace/') }}" {% if section == 'favoris' %}aria-current="page"{% endif %}>{{ m.ico('user') }}<span id="acc-label">Mon espace</span><b id="fav-count" hidden>0</b></a>
+  </nav>
+  <div class="head-btns">
+    <button type="button" class="hbtn" id="open-search" aria-label="Rechercher un prénom">{{ m.ico('search') }}<span>Rechercher</span></button>
+    <button type="button" class="hbtn dark" id="open-menu" aria-expanded="false" aria-controls="menu">{{ m.ico('menu') }}<span>Menu</span></button>
+  </div>
+</div></header>
+<div class="menu" id="menu" hidden><div class="menu-in">
+  <button type="button" class="menu-close" id="close-menu" aria-label="Fermer le menu">{{ m.ico('x') }}</button>
+  <p class="menu-t">Tout le site</p>
+  <div class="menu-grid">
+    <button type="button" class="mi sky" id="menu-search"><b>{{ m.ico('search') }}</b><span>Rechercher<small>Un prénom précis</small></span></button>
+    <a class="mi mint" href="{{ url('explorer/') }}"><b>{{ m.ico('grid') }}</b><span>Explorer<small>Tous les prénoms, par critères</small></span></a>
+    <a class="mi pink" href="{{ url('comparer/') }}"><b>{{ m.ico('chart') }}</b><span>Comparer<small>Courbes côte à côte</small></span></a>
+    <a class="mi sun" href="{{ url('choisir/') }}"><b>{{ m.ico('duo') }}</b><span>Choisir à deux ou seul<small>Swipe, match, duel</small></span></a>
+    <a class="mi grape" href="{{ url('quiz/') }}"><b>{{ m.ico('wand') }}</b><span>Quiz<small>Quel prénom vous ressemble ?</small></span></a>
+    <a class="mi coral" href="{{ url('creer/') }}"><b>{{ m.ico('flask') }}</b><span>Créer un prénom<small>Inventez un prénom original</small></span></a>
+    <a class="mi coral" href="{{ url('numerologie/') }}"><b>{{ m.ico('spark') }}</b><span>Numérologie<small>Prénom ou nom complet, et pierre</small></span></a>
+    <a class="mi sky" href="{{ url('test-nom/') }}"><b>{{ m.ico('smile') }}</b><span>Test du nom<small>Prénom + nom de famille</small></span></a>
+    <a class="mi mint" href="{{ url('annee/') }}"><b>{{ m.ico('cake') }}</b><span>Par date de naissance<small>Signe, fête, top de l’année</small></span></a>
+    <a class="mi pink" href="{{ url('liste/') }}"><b>{{ m.ico('list') }}</b><span>Listes<small>Rares, mixtes, composés…</small></span></a>
+    <a class="mi mint" href="{{ url('departement/') }}"><b>{{ m.ico('map') }}</b><span>Départements<small>Prénoms de chez vous</small></span></a>
+    <a class="mi pink" href="{{ url('liste-de-naissance/') }}"><b>{{ m.ico('gift') }}</b><span>Liste de naissance<small>L’essentiel pour bébé</small></span></a>
+    <a class="mi sun" href="{{ url('origine/') }}"><b>{{ m.ico('globe') }}</b><span>Origines<small>Latine, arabe, celtique…</small></span></a>
+    <a class="mi grape" href="{{ url('mon-espace/') }}"><b>{{ m.ico('heart') }}</b><span>Mon espace<small>Compte, favoris, archives</small></span></a>
+  </div>
+</div></div>
+<div class="search-ov" id="search-ov" hidden role="dialog" aria-label="Rechercher un prénom"><div class="search-in">
+  <button type="button" class="menu-close" id="close-search" aria-label="Fermer la recherche">{{ m.ico('x') }}</button>
+  <p class="menu-t">Rechercher un prénom</p>
+  {{ m.finder('Chercher un prénom') }}
+</div></div>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-grid">
+    <div><h2>{{ site.nom }}</h2><p>Plus de 17 000 prénoms, leur popularité depuis 1900, et des outils pour choisir à deux sans prise de tête.</p><p>Données : Insee, fichier des prénoms 1900-2024 (Licence Ouverte).</p></div>
+    <div><h2>Outils</h2><ul><li><a href="{{ url('explorer/') }}">Explorer par critères</a></li><li><a href="{{ url('comparer/') }}">Comparer des prénoms</a></li><li><a href="{{ url('choisir/') }}">Choisir à deux ou seul</a></li><li><a href="{{ url('mon-espace/') }}">Mon espace</a></li><li><a href="{{ url('creer/') }}">Créer un prénom original</a></li><li><a href="{{ url('numerologie/') }}">Numérologie</a></li><li><a href="{{ url('test-nom/') }}">Test avec le nom de famille</a></li><li><a href="{{ url('departement/') }}">Prénoms par département</a></li><li><a href="{{ url('liste-de-naissance/') }}">Liste de naissance</a></li></ul></div>
+    <div><h2>Listes</h2><ul><li><a href="{{ url('liste/filles-populaires/') }}">Filles populaires</a></li><li><a href="{{ url('liste/garcons-populaires/') }}">Garçons populaires</a></li><li><a href="{{ url('liste/mixtes/') }}">Prénoms mixtes</a></li><li><a href="{{ url('liste/rares-filles/') }}">Prénoms rares</a></li><li><a href="{{ url('liste/en-hausse/') }}">En hausse</a></li></ul></div>
+    <div><h2>Le site</h2><ul><li><a href="{{ url('methode/') }}">Méthode et sources</a></li><li><a href="{{ url('a-propos/') }}">À propos</a></li><li><a href="{{ url('mentions-legales/') }}">Mentions légales</a></li><li><a href="{{ url('confidentialite/') }}">Confidentialité et cookies</a></li>{% if site.publicite.actif %}<li><a href="#" id="manage-cookies">Gérer les cookies</a></li>{% endif %}</ul></div>
+  </div>
+  <p class="fine">Les statistiques viennent du fichier officiel des prénoms de l’Insee. La numérologie et l’astrologie sont proposées pour le plaisir et n’ont aucune valeur scientifique. Les origines et significations sont des explications usuelles : plusieurs sont discutées.</p>
+</div></footer>
+<script src="{{ asset('js/ui.js') }}" defer></script>
+<script src="{{ asset('js/account.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

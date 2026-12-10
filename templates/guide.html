@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Liste de naissance','liste-de-naissance/')]) }}
+<div class="wrap section">
+  <h1>Liste de naissance : l’essentiel, sans le superflu</h1>
+  <p class="lead">Une fois le prénom trouvé, il reste à préparer l’arrivée de bébé. Voici la liste des indispensables, classée par moment, avec ce qui peut attendre.</p>
+  <div class="prose">
+    <h2>Avant la naissance (à avoir dès le 8<sup>e</sup> mois)</h2>
+    <ul class="checks">
+      <li><b>Un lieu de sommeil sûr</b> : lit ou berceau avec matelas ferme, aux normes. Rien d’autre dedans : ni coussin, ni tour de lit, ni couette.</li>
+      <li><b>Un siège-auto adapté</b> (groupe 0+ ou i-Size), installé avant le départ de la maternité : on ne rentre pas à la maison sans.</li>
+      <li><b>Des vêtements de naissance</b> : 6 à 8 bodies, 5 pyjamas, 2 gigoteuses, 2 bonnets, des chaussettes. Les tailles naissance et 1 mois suffisent au début.</li>
+      <li><b>Le nécessaire de change et de toilette</b> : table ou plan à langer, couches, liniment, thermomètre de bain, serviettes douces.</li>
+      <li><b>De quoi nourrir bébé</b> : coussin d’allaitement, tire-lait si besoin, biberons et stérilisateur si biberon.</li>
+    </ul>
+    <h2>Pour la valise de maternité</h2>
+    <ul class="checks">
+      <li>Pour bébé : 3 bodies, 3 pyjamas, 1 gilet, 1 bonnet, 1 gigoteuse, 1 tenue de sortie.</li>
+      <li>Pour vous : vêtements amples, serviettes hygiéniques, tenue de sortie, trousse de toilette, chargeur, les documents administratifs.</li>
+    </ul>
+    <h2>Ce qui peut attendre</h2>
+    <p>Une poussette multi-usage peut s’acheter après la naissance, à l’usage. Les jouets d’éveil, le transat et le tapis d’éveil n’ont d’intérêt qu’à partir de 2 à 3 mois. Beaucoup de familles reçoivent aussi des cadeaux : mieux vaut attendre avant d’acheter des doublons.</p>
+    <h2>Acheter malin</h2>
+    <ul class="checks">
+      <li>Le matelas et le siège-auto s’achètent <b>neufs</b>. Le reste (vêtements, poussette, transat) se trouve très bien d’occasion.</li>
+      <li>Vérifiez les normes et les rappels de produits sur le site officiel <b>RappelConso</b>.</li>
+      <li>Comparez les prix : les écarts sont parfois de 30 % pour le même modèle.</li>
+    </ul>
+  </div>
+  {{ m.partner('guide') }}
+  <div class="callout">Pas encore de prénom ? <a href="{{ url('choisir/') }}">Jouez à deux</a>, faites le <a href="{{ url('quiz/') }}">quiz</a> ou <a href="{{ url('creer/') }}">inventez un prénom</a>.</div>
+</div>
+{% endblock %}

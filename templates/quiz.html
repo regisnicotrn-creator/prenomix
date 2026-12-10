@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Quiz','quiz/')]) }}
+<div class="wrap section">
+  <h1>Quel prénom vous ressemble ?</h1>
+  <p class="lead">12 questions sur votre personnalité et vos goûts, 4 sur vos critères pratiques. Nous cherchons ensuite, parmi {{ nnames|nb }} prénoms, ceux dont la sonorité, la rareté et le style correspondent à votre profil.</p>
+  <div class="panel" id="qz" aria-live="polite">
+    <div id="qz-intro">
+      <p>Pour qui cherchez-vous ? Répondez pour l’enfant que vous imaginez, ou pour vous.</p>
+      <p><button type="button" class="btn sun" id="qz-start">Commencer le quiz</button></p>
+    </div>
+    <div id="qz-run" hidden>
+      <div class="qz-bar" aria-hidden="true"><i id="qz-prog" style="width:0"></i></div>
+      <p class="muted" id="qz-step"></p>
+      <h2 class="qz-q" id="qz-q"></h2>
+      <div class="qz-opts" id="qz-opts"></div>
+      <p><button type="button" class="btn ghost small" id="qz-back" hidden>← Question précédente</button></p>
+    </div>
+    <div id="qz-res" hidden></div>
+  </div>
+  <div id="qz-partner" hidden>{{ m.partner('quiz') }}</div>
+  <section class="panel" style="margin-top:1.2rem">
+    <h2 style="margin:0 0 .5rem;font-size:1.3rem">Ce que ce quiz fait, et ce qu’il ne fait pas</h2>
+    <p>Aucune étude sérieuse ne montre qu’un prénom <i>détermine</i> la personnalité. Ce quiz ne prétend donc pas prédire qui sera votre enfant. Il fait autre chose, de vérifiable : il traduit vos réponses en quatre dimensions, puis il les compare à des caractéristiques <b>mesurables</b> de chaque prénom.</p>
+    <ul>
+      <li><b>Douceur ou caractère</b> : la sonorité du prénom. Des travaux sur le symbolisme sonore (l’effet « bouba/kiki ») montrent que beaucoup de gens associent les sons arrondis (o, u, m, l, n, b) à la douceur, et les sons secs (k, t, p, i) à la vivacité.</li>
+      <li><b>Courant ou rare</b> : le rang du prénom dans les naissances des 10 dernières années (Insee).</li>
+      <li><b>Sobre ou éclatant</b> : lettres et sons peu fréquents (y, z, x, k, ph, th), nombre de syllabes.</li>
+      <li><b>Moderne ou ancré dans la tradition</b> : époque du sommet de popularité, prénom intemporel, rétro ou récent.</li>
+    </ul>
+    <p>Les questions s’inspirent des grandes dimensions étudiées en psychologie de la personnalité (modèle des « Big Five » : ouverture, conscience, extraversion, agréabilité, stabilité émotionnelle). Le lien entre ces dimensions et le style d’un prénom est <b>un choix de notre méthode</b>, pas une loi démontrée : prenez les résultats comme des pistes, pas comme un verdict. <a href="{{ url('methode/') }}">Méthode complète</a></p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/quiz.js') }}" defer></script>{% endblock %}

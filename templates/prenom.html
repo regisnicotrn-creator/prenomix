@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Prénoms','explorer/'),(d,'prenom/' ~ x.s ~ '/')]) }}
+<div class="wrap">
+  {% macro cube(cls, ico, val, lab, href='') %}{% if href %}<a class="cube {{ cls }}" href="{{ href }}">{% else %}<div class="cube {{ cls }}">{% endif %}<span class="ic" aria-hidden="true">{{ m.ico(ico) }}</span><b>{{ val }}</b><small>{{ lab }}</small>{% if href %}</a>{% else %}</div>{% endif %}{% endmacro %}
+  {% set kid = 'bebe-fille-' if x.g in ('f', 'pf') else ('bebe-garcon-' if x.g in ('m', 'pm') else 'bebe-mixte-') %}
+  <header class="pname">
+    <div class="pname-top">
+      <img class="pname-img" src="{{ asset('img/' ~ kid ~ ((x.n % 3) + 1) ~ '.svg') }}" alt="" width="132" height="132" decoding="async">
+      <div>{{ blocks(d, 'lg', True)|safe }}<h1 style="position:absolute;left:-999px">Prénom {{ d }}</h1>
+      <p class="pname-sub">{{ glabel }}{% if x.or %} · origine {{ ORI[x.or].split(' (')[0]|lower }}{% endif %}</p></div>
+    </div>
+    <div class="cubes" role="list" aria-label="{{ d }} en un coup d’œil">
+      {% set gico = 'girl' if x.g in ('f', 'pf') else ('boy' if x.g in ('m', 'pm') else 'mix') %}
+      {{ cube(gcls, gico, glabel|replace('Prénom de ', '')|replace('Prénom ', '')|replace('Plutôt un prénom de ', 'Plutôt ')|capitalize, 'Genre') }}
+      {{ cube('trend-' ~ x.tr, 'up' if x.tr == 'hausse' else ('down' if x.tr == 'baisse' else 'flat'), TREND[x.tr], 'Tendance') }}
+      {{ cube('num', 'num', 'Chiffre ' ~ num[0], 'Numérologie', '#perso') }}
+      {{ cube('stone', 'gem', nd.p, 'Pierre associée', '#perso') }}
+      {{ cube('trait', 'spark', nd.t, 'Trait de caractère', '#perso') }}
+      {% if x.or %}{{ cube('orig', 'globe', ORI[x.or].split(' (')[0], 'Origine', url('origine/' ~ x.or ~ '/')) }}{% endif %}
+      {% if fete %}{{ cube('fete', 'cake', fete, 'Fête', '') }}{% endif %}
+      {% if rk24 %}{{ cube('rank', 'trophy', 'n° ' ~ rk24, 'Classement 2024', '') }}{% endif %}
+    </div>
+    <div class="row" style="margin-top:.9rem">
+      <button type="button" class="btn small ghost" data-fav="{{ x.s }}" aria-pressed="false">{{ m.ico('heart') }} Ajouter aux favoris</button>
+      <a class="btn small" href="{{ url('comparer/') }}?n={{ x.s }}">Comparer</a>
+      <span class="tag">{{ RARETE[x.ra] }}</span>
+      {% for st in x.st %}<span class="tag">{{ STYLES[st] }}</span>{% endfor %}
+      {% if x.co %}<span class="tag">Prénom composé</span>{% endif %}
+    </div>
+    <p class="lead" style="max-width:46rem">{{ intro }}</p>
+  </header>
+
+  <div class="facts">
+    <div class="fact"><b>{{ x.n|nb }}</b><span>naissances depuis 1900</span></div>
+    <div class="fact"><b>{{ pk_y }}</b><span>année du sommet ({{ pk_n|nb }} naissances)</span></div>
+    <div class="fact"><b>{% if rk24 %}n° {{ rk24 }}{% else %}–{% endif %}</b><span>classement 2024 {{ sexe_txt }}</span></div>
+    <div class="fact"><b>{{ x.r|nb }}</b><span>naissances sur les 10 dernières années</span></div>
+  </div>
+
+  <section class="panel" aria-labelledby="h-courbe">
+    <h2 id="h-courbe" style="margin:0 0 .5rem;font-size:1.4rem">Popularité {{ d|de }} depuis 1900</h2>
+    {{ chart|safe }}
+    <div class="legend">{% for s in series %}<span><i style="background:{{ s[1] }}"></i>{{ s[0] }}</span>{% endfor %}<span class="muted">Part des naissances de l’année</span></div>
+  </section>
+
+  {{ m.ad('milieu_contenu') }}
+
+  <div class="cols" style="margin-top:1.2rem">
+    <section class="panel">
+      <h2 style="margin:0 0 .6rem;font-size:1.4rem">Origine et signification</h2>
+      {% if fiche %}
+      <dl class="def">
+        <dt>Origine</dt><dd>{{ fiche.o }}</dd>
+        <dt>Sens</dt><dd>{{ fiche.s }}</dd>
+        {% if fete %}<dt>Fête</dt><dd>Le {{ fete }} ({{ fiche.f[1] }})</dd>{% endif %}
+        {% if fiche.c %}<dt>Connus</dt><dd>{{ fiche.c|join(', ') }}</dd>{% endif %}
+      </dl>
+      {% if fiche.h %}<p style="margin-top:.9rem">{{ fiche.h }}</p>{% endif %}
+      <p class="muted" style="font-size:.9rem">Étymologie usuelle ; les dates de fête suivent le calendrier catholique et varient parfois selon les calendriers.</p>
+      {% else %}
+      <p>Nous n’avons pas encore rédigé la fiche d’origine <b>{{ d|de }}</b>. Les fiches sont écrites par ordre de popularité, et nous préférons ne rien afficher plutôt qu’une signification approximative.</p>
+      <p class="muted">En attendant, les statistiques ci-contre viennent directement de l’Insee.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <div class="cols" style="margin-top:1.2rem">
+    <section class="panel">
+      <h2 style="margin:0 0 .6rem;font-size:1.4rem">En chiffres</h2>
+      <dl class="def">
+        <dt>Genre</dt><dd>{{ glabel }}{% if x.g == 'x' %} ({{ x.nf|nb }} filles, {{ x.nm|nb }} garçons){% endif %}</dd>
+        {% if x.or %}<dt>Origine</dt><dd><a href="{{ url('origine/' ~ x.or ~ '/') }}">{{ ORI[x.or] }}</a></dd>{% endif %}
+        <dt>Rareté</dt><dd>{{ RARETE[x.ra] }}</dd>
+        <dt>Tendance</dt><dd>{{ TREND[x.tr] }}</dd>
+        <dt>Lettres</dt><dd>{{ x.len }} · {{ x.sy }} {{ 'syllabe' if x.sy == 1 else 'syllabes' }}</dd>
+        {% if best %}<dt>Meilleur rang</dt><dd>n° {{ best[0] }} en {{ best[1] }}</dd>{% endif %}
+      </dl>
+    </section>
+    <section class="panel">
+      <h2 style="margin:0 0 .6rem;font-size:1.4rem">Où est-il le plus donné ?</h2>
+      {% if depts %}
+      <ul class="list">{% for n, c, i, v in depts %}<li><a href="{{ url('departement/' ~ c ~ '/') }}">{{ n }}</a><b>× {{ i|string|replace('.', ',') }}</b></li>{% endfor %}</ul>
+      <p class="muted" style="font-size:.9rem">Fréquence comparée à la moyenne nationale, depuis 2000. <a href="{{ url('departement/') }}">Tous les départements</a>.</p>
+      {% else %}<p>Pas de particularité régionale marquée pour ce prénom depuis 2000, ou trop peu de naissances pour l’affirmer.</p>{% endif %}
+    </section>
+  </div>
+
+
+  <section class="panel perso" id="perso" aria-labelledby="h-perso">
+    <h2 id="h-perso" style="margin:0 0 .8rem;font-size:1.5rem">Personnalité et numérologie {{ d|de }}</h2>
+    <div class="perso-grid">
+      <div class="perso-num"><span class="bignum">{{ num[0] }}</span><b>{{ nd.t }}</b><small>Chiffre {{ num[0] }}</small></div>
+      <div>
+        <p class="chips-line">{% for w in nd.m %}<span class="tag">{{ w }}</span>{% endfor %}</p>
+        <p>{{ nd.r }}</p>
+        <dl class="def"><dt>Points forts</dt><dd>{{ nd_f }}</dd><dt>À surveiller</dt><dd>{{ nd_v }}</dd></dl>
+        <p class="stone"><span class="gem" aria-hidden="true">{{ m.ico('gem') }}</span> <b>Pierre associée : {{ nd.p }}</b>, que la tradition relie {{ nd_pv|a_pv }}.</p>
+      </div>
+    </div>
+    <form class="numcta" action="{{ url('numerologie/') }}" method="get"><div><b>Et avec votre nom de famille ?</b><span>Calculez le chiffre et la pierre de « {{ d }} + votre nom » complet.</span></div><input type="hidden" name="p" value="{{ d }}"><label class="sr" for="nc-n" style="position:absolute;left:-999px">Nom de famille</label><input id="nc-n" type="text" name="n" placeholder="Votre nom" autocomplete="family-name" required><button class="btn sun small" type="submit">Calculer</button></form>
+    <h3 style="margin:1.1rem 0 .4rem;font-size:1.05rem">Comment ce chiffre est calculé</h3>
+    <p class="calc">{% for c, v in ndet[0] %}<span class="lt"><i>{{ c }}</i><sub>{{ v }}</sub></span>{% endfor %}</p>
+    <p>On donne à chaque lettre une valeur de 1 à 9 (A=1, B=2 … I=9, puis J=1, K=2…), on additionne : <b>{{ ndet[1] }}</b>{% if ndet[2]|length > 1 %}, puis on additionne les chiffres jusqu’à n’en garder qu’un{% for e in ndet[2][1:] %} → <b>{{ e }}</b>{% endfor %}{% endif %}. Les « nombres maîtres » 11, 22 et 33 ne sont pas réduits.</p>
+    <p class="muted" style="font-size:.92rem">En ne comptant que les voyelles, on obtient le chiffre de l’âme : <b>{{ num[1] }}</b> ({{ nd_ame.t|lower }}). Avec les consonnes, celui de la personnalité extérieure : <b>{{ num[2] }}</b> ({{ nd_per.t|lower }}).</p>
+    <p class="muted" style="font-size:.9rem">La numérologie et la lithothérapie sont des traditions symboliques, proposées pour le plaisir : aucune étude ne montre qu’un prénom détermine un caractère. <a href="{{ url('numerologie/') }}">Tester un autre prénom ou un nom complet</a>.</p>
+  </section>
+
+  {{ m.partner('prenom') }}
+  {% if same_or %}<h2>Autres prénoms d’origine {{ ORI[x.or].split(' (')[0]|lower }}</h2>{{ m.list(same_or) }}{% endif %}
+  {% if sim %}<h2>Prénoms proches</h2>{{ m.list(sim) }}{% endif %}
+  {% if era %}<h2>Des prénoms de la même époque</h2>{{ m.list(era) }}{% endif %}
+  <section class="panel" aria-labelledby="h-faq"><h2 id="h-faq" style="margin:0 0 .6rem;font-size:1.4rem">Questions fréquentes sur {{ d }}</h2>{% for q, a in faq %}<h3 style="margin:.8rem 0 .2rem;font-size:1.05rem">{{ q }}</h3><p style="margin:0">{{ a }}</p>{% endfor %}</section>
+  <div class="callout">Vous hésitez entre plusieurs prénoms ? <a href="{{ url('choisir/') }}">Faites le jeu à deux</a> ou <a href="{{ url('test-nom/') }}">testez {{ d }} avec votre nom de famille</a>.</div>
+</div>
+{% endblock %}
+{% block scripts %}{% endblock %}

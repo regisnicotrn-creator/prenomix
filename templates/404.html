@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}<div class="wrap section"><h1>Prénom introuvable</h1><p class="lead">Cette page n’existe pas. Cherchez un prénom :</p>{{ m.finder() }}<h2>Les plus donnés</h2>{{ m.list(girls) }}{{ m.list(boys) }}</div>{% endblock %}

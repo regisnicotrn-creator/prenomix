@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+<section class="hero"><div class="wrap">
+ <div class="hero-b">
+  <div class="main">
+    <h1>Le prénom qui lui ressemble, <em>choisissez-le avec les vrais chiffres.</em></h1>
+    <p class="lead">{{ nnames|nb }} prénoms : popularité depuis 1900, origine, fête, numérologie et pierre. Seul ou à deux, faites défiler jusqu’au coup de cœur.</p>
+    {{ m.finder('Chercher un prénom') }}
+    <div class="chips"><a class="chip girl" href="{{ url('liste/filles-populaires/') }}">Fille</a><a class="chip boy" href="{{ url('liste/garcons-populaires/') }}">Garçon</a><a class="chip mix" href="{{ url('liste/mixtes/') }}">Mixte</a><a class="chip" href="{{ url('liste/rares-filles/') }}">Rare</a><a class="chip" href="{{ url('liste/composes/') }}">Composé</a><a class="chip" href="{{ url('liste/en-hausse/') }}">En hausse</a></div>
+    <ul class="trust"><li>{{ m.ico('shield') }} Données officielles Insee</li><li>{{ m.ico('check') }} Gratuit, sans compte obligatoire</li><li>{{ m.ico('duo') }} Fait pour décider à deux</li></ul>
+  </div>
+  <div class="stage" aria-label="Prénom du jour">
+    <p class="stage-tag"><span id="stage-label">Prénom du jour</span></p>
+    <div class="big"><div id="stage-name" data-default="{{ demo.d }}">{{ blocks(demo.d, 'lg', True)|safe }}</div></div>
+    <div id="stage-spark">{{ demo_spark|safe }}</div>
+    <div class="stage-meta"><span id="stage-info">{{ demo.n|nb }} naissances depuis 1900</span><a id="stage-link" href="{{ pname_url(demo.s) }}">Voir la fiche</a></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <h2 class="sr-only">Les outils</h2>
+  <div class="bento">
+    <a class="bt pink s5" href="{{ url('choisir/') }}" style="min-height:19rem">
+      <span class="k">{{ m.ico('duo') }} Choisir à deux ou seul</span>
+      <div class="duo-pair" aria-hidden="true"><img src="{{ asset('img/bebe-fille-1.svg') }}" alt="" width="102" height="102" loading="lazy"><span class="heart">{{ m.ico('heart') }}</span><img src="{{ asset('img/bebe-garcon-1.svg') }}" alt="" width="102" height="102" loading="lazy"></div>
+      <div><h3>Swipez, matchez.</h3><p>Chacun joue de son côté, sans voir les choix de l’autre. Seuls les coups de cœur communs sont révélés. Vous pouvez aussi jouer seul et départager vos finalistes en duel.</p></div>
+      <span class="go">Commencer {{ m.ico('flat') }}</span>
+    </a>
+    <a class="bt grape s7" href="{{ url('quiz/') }}" style="min-height:19rem">
+      <span class="k">{{ m.ico('wand') }} Quiz de personnalité</span>
+      <div style="display:flex;gap:.6rem;align-items:flex-end;margin:.4rem 0" aria-hidden="true">
+        <div style="flex:1;max-width:9rem;background:#fff;border-radius:18px;padding:.8rem .5rem;text-align:center;font:800 1.15rem var(--h)">Ambre<br><small style="font:700 .8rem var(--b);color:#55536d">2e</small></div>
+        <div style="flex:1;max-width:10rem;background:#fff;border-radius:18px;padding:1.5rem .5rem;text-align:center;font:900 1.4rem var(--h);outline:3px solid #6c4cf1">Lila<br><small style="font:700 .8rem var(--b);color:#55536d">1er</small></div>
+        <div style="flex:1;max-width:9rem;background:#fff;border-radius:18px;padding:.5rem;text-align:center;font:800 1.15rem var(--h)">Zoé<br><small style="font:700 .8rem var(--b);color:#55536d">3e</small></div>
+      </div>
+      <div><h3>12 questions, un podium de prénoms.</h3><p>Calme, audacieux, réfléchi… Découvrez les prénoms qui vous ressemblent, avec leurs courbes.</p></div>
+      <span class="go">Faire le quiz {{ m.ico('flat') }}</span>
+    </a>
+    <a class="bt blue s4" href="{{ url('comparer/') }}"><span class="k">{{ m.ico('chart') }} Comparer</span>
+      <svg class="t-art" viewBox="0 0 220 80" aria-hidden="true"><path d="M0 68 C40 64 70 18 110 22 S180 58 220 28" fill="none" stroke="#2f5bd8" stroke-width="4" stroke-linecap="round"/><path d="M0 58 C50 56 80 64 120 42 S190 12 220 18" fill="none" stroke="#e0306a" stroke-width="4" stroke-linecap="round"/></svg>
+      <div><h3>Deux courbes, un verdict.</h3><p>Jusqu’à 5 prénoms avec origine, chiffre, pierre et sens alignés.</p></div></a>
+    <a class="bt sun s4" href="{{ url('creer/') }}"><span class="k">{{ m.ico('flask') }} Créer un prénom</span>
+      <div class="big-num" aria-hidden="true" style="font-size:2.6rem">Mélinoé</div>
+      <div><h3>Inventez le vôtre.</h3><p>Mélangez des syllabes, gardez celui qui sonne juste, vérifiez sa numérologie.</p></div></a>
+    <a class="bt mint s4" href="{{ url('explorer/') }}"><span class="k">{{ m.ico('grid') }} Explorer</span>
+      <div style="display:flex;flex-wrap:wrap;gap:.35rem" aria-hidden="true"><span class="tag" style="background:#fff">Genre</span><span class="tag" style="background:#fff">Origine</span><span class="tag" style="background:#fff">Chiffre</span><span class="tag" style="background:#fff">Rareté</span><span class="tag" style="background:#fff">Tendance</span><span class="tag" style="background:#fff">Initiale</span></div>
+      <div><h3>Triez 17 filtres.</h3><p>Tous les prénoms en direct : genre, origine, chiffre, rareté, initiale, tendance.</p></div></a>
+    <a class="bt coral s4" href="{{ url('numerologie/') }}"><span class="k">{{ m.ico('spark') }} Numérologie et pierres</span>
+      <div style="display:flex;gap:.5rem" aria-hidden="true"><span style="display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:16px;background:#fff;font:900 1.8rem var(--h)">6</span><span style="display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:16px;background:#fff;color:#2a62c4">{{ m.ico('gem') }}</span></div>
+      <div><h3>Votre chiffre et sa pierre.</h3><p>Prénom seul ou nom complet, avec son trait de caractère.</p></div></a>
+    <a class="bt white s4" href="{{ url('annee/') }}"><span class="k">{{ m.ico('cake') }} Par date de naissance</span>
+      <div><h3>Signe, fête, top de l’année.</h3><p>Entrez une date et voyez les prénoms les plus donnés ce jour-là.</p></div></a>
+    <a class="bt white s4" href="{{ url('departement/') }}"><span class="k">{{ m.ico('map') }} Départements</span>
+      <div><h3>Les prénoms de chez vous.</h3><p>Les plus donnés dans les 99 départements, filles et garçons.</p></div></a>
+    <a class="bt night s12" href="{{ url('mon-espace/') }}" style="min-height:0"><span class="k">{{ m.ico('user') }} Mon espace</span>
+      <div><h3>Retrouvez tout, partout.</h3><p style="color:#cfc8ff">Créez un compte gratuit pour garder vos favoris, résultats et archives sur tous vos appareils.</p></div>
+      <span class="go">Ouvrir mon espace {{ m.ico('flat') }}</span></a>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="sec-head"><h2>Les plus donnés ces dernières années</h2><a href="{{ url('liste/filles-populaires/') }}">Voir tout</a></div>
+  <h3>Filles</h3>{{ m.list(girls) }}
+  <h3>Garçons</h3>{{ m.list(boys) }}
+  {{ m.ad('milieu_contenu') }}
+  <div class="sec-head"><h2>Ceux qui montent</h2><a href="{{ url('liste/en-hausse/') }}">Voir tout</a></div>{{ m.list(up) }}
+  <div class="sec-head"><h2>Mixtes : pour elle ou pour lui</h2><a href="{{ url('liste/mixtes/') }}">Voir tout</a></div>{{ m.list(mix) }}
+  {{ m.partner('accueil') }}
+  <h2>Par initiale</h2>
+  <div class="chips">{% for L in letters %}<a class="chip" href="{{ url('initiale/' ~ L|lower ~ '/') }}">{{ L }}</a>{% endfor %}</div>
+</div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/home.js') }}" defer></script>{% endblock %}

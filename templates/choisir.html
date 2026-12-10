@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Choisir à deux','choisir/')]) }}
+<div class="wrap section">
+  <h1>Choisir son prénom</h1>
+  <p class="lead">Faites défiler les prénoms : <b>j’aime</b>, <b>je passe</b> ou <b>coup de cœur</b>. À deux, chacun joue <b>de son côté, sans voir les choix de l’autre</b> : seuls les prénoms aimés par vous deux sont révélés. Seul, vous gardez vos coups de cœur puis les départagez en duel.</p>
+  <div class="mode-cards" role="tablist" id="modes" aria-label="Mode de jeu">
+    <button type="button" role="tab" data-m="duo" aria-selected="true"><span class="k">{{ m.ico('duo') }} Choisir à deux</span><small>Même partie, choix cachés, match à la fin.</small></button>
+    <button type="button" role="tab" data-m="solo" aria-selected="false"><span class="k">{{ m.ico('user') }} Choisir seul</span><small>Vos coups de cœur, puis un duel pour trouver le gagnant.</small></button>
+  </div>
+  <div class="callout" id="duo-join" hidden><b>Vous êtes invité·e à une partie à deux.</b> Vous allez voir exactement les mêmes prénoms que votre partenaire, mais vous ne verrez pas ses choix avant la fin. <p style="margin:.6rem 0 0"><button type="button" class="btn sun" id="join-go">Jouer cette partie</button></p></div>
+  <div class="tool" id="tool">
+    <div class="panel" id="game-filters">
+      <h2 style="margin:0 0 .8rem;font-size:1.3rem" id="gf-title">Créer une partie à deux</h2>
+      <fieldset><legend>Pour qui ?</legend><div class="chips" data-group="g"><button type="button" class="chip girl" data-v="f" aria-pressed="false">Une fille</button><button type="button" class="chip boy" data-v="m" aria-pressed="false">Un garçon</button><button type="button" class="chip mix" data-v="x" aria-pressed="false">Mixte</button></div></fieldset>
+      <fieldset><legend>Popularité</legend><div class="chips" data-group="ra"><button type="button" class="chip" data-v="classique" aria-pressed="false">Connus</button><button type="button" class="chip" data-v="peu-courant" aria-pressed="false">Moins courants</button><button type="button" class="chip" data-v="rare" aria-pressed="false">Originaux</button></div></fieldset>
+      <div class="field"><label for="g-i">Initiale</label><select id="g-i"><option value="">Toutes</option>{% for L in letters %}<option>{{ L }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="g-c">Prénoms composés</label><select id="g-c"><option value="">Avec ou sans</option><option value="0">Sans</option><option value="1">Seulement</option></select></div>
+      <div class="field" id="f-size"><label for="g-n">Nombre de prénoms</label><select id="g-n"><option value="30">30 (5 minutes)</option><option value="50" selected>50</option><option value="80">80</option></select></div>
+      <p><button type="button" class="btn sun" id="g-start">Créer la partie</button></p>
+    </div>
+    <div>
+      <div id="duo-share" class="panel" hidden>
+        <h3 style="margin:0 0 .4rem">1. Envoyez ce lien à votre partenaire</h3>
+        <div class="codebox"><input id="share-link" readonly aria-label="Lien de la partie"><button type="button" class="btn small" id="copy-link">Copier</button></div>
+        <p class="muted" style="margin:.5rem 0 0;font-size:.92rem">Même lien = mêmes prénoms, dans le même ordre. <button type="button" class="btn sun small" id="play-now">2. Jouer maintenant</button></p>
+      </div>
+      <div id="game-area" aria-live="polite"></div>
+      <div class="swipe-btns" id="swipe-btns" hidden>
+        <button type="button" class="round no" id="b-no" aria-label="Je passe">{{ m.ico('x') }}</button>
+        <button type="button" class="round star" id="b-star" aria-label="Coup de cœur">{{ m.ico('star') }}</button>
+        <button type="button" class="round yes" id="b-yes" aria-label="J’aime">{{ m.ico('heart') }}</button>
+      </div>
+      <p class="muted" id="game-help" style="text-align:center;margin-top:.8rem">Astuce : flèches ← → et ↑ du clavier, ou glissez la carte.</p>
+      <p class="muted" id="duo-prog" style="text-align:center" hidden></p>
+    </div>
+  </div>
+  <div class="panel" id="duo-end" hidden>
+    <h2 style="margin:0 0 .5rem">Vos choix sont enregistrés</h2>
+    <p>Pour révéler vos prénoms en commun, échangez vos <b>codes de résultat</b>. Chacun ne voit que les prénoms aimés par les deux.</p>
+    <h3 style="margin:.8rem 0 .3rem">Mon code de résultat</h3>
+    <div class="codebox"><input id="my-code" readonly aria-label="Mon code de résultat"><button type="button" class="btn small" id="copy-code">Copier</button></div>
+    <h3 style="margin:.8rem 0 .3rem">Le code de mon partenaire</h3>
+    <div class="codebox"><input id="other-code" placeholder="Collez ici son code ou son lien" aria-label="Code du partenaire"><button type="button" class="btn sun small" id="reveal">Révéler nos prénoms</button></div>
+    <div id="common" aria-live="polite" style="margin-top:1rem"></div>
+    {{ m.partner('choisir') }}
+    <p style="margin-top:1rem"><button type="button" class="btn ghost" id="replay">Rejouer cette partie</button> <button type="button" class="btn ghost" id="arch-duo">{{ m.ico('archive') }} Archiver ce résultat</button> <button type="button" class="btn" id="newgame">Nouvelle partie</button></p>
+    <p class="muted" style="font-size:.88rem">Le code n’est pas lisible à l’œil nu, mais il n’est pas chiffré : ne le publiez pas.</p>
+  </div>
+  <div id="solo-list" hidden>
+    <div class="panel" id="duel-box" hidden>
+      <h2 style="margin:0 0 .4rem;font-size:1.4rem">{{ m.ico('trophy') }} Duel de vos favoris</h2>
+      <p class="muted" style="margin:0 0 .6rem">Deux prénoms s’affrontent : touchez celui que vous préférez. Le dernier restant est votre gagnant.</p>
+      <div id="duel-area" aria-live="polite"></div>
+      <p><button type="button" class="btn" id="duel-start">Lancer le duel</button></p>
+    </div>
+    <h2>Ma liste</h2>
+    <div class="panel"><ul class="namegrid" id="my-list"></ul><p id="my-empty" class="muted">Rien pour l’instant : lancez le jeu.</p>
+    <p><a class="btn small" href="{{ url('mon-espace/') }}#res">Voir dans Mon espace</a> <button type="button" class="btn ghost small" id="solo-reset">Tout effacer et recommencer</button> <button type="button" class="btn ghost small" id="arch-solo">{{ m.ico('archive') }} Archiver cette liste</button></p></div>
+  </div>
+  {{ m.ad('milieu_contenu') }}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/choose.js') }}" defer></script>{% endblock %}

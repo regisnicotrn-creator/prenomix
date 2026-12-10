@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Par année','annee/')]) }}
+<div class="wrap section">
+  <h1>Votre année de naissance</h1>
+  <p class="lead">Entrez une date : signe astrologique, chemin de vie, fête du jour et prénoms les plus donnés cette année-là.</p>
+  <div class="tool">
+    <div class="panel"><div class="field"><label for="dob">Date de naissance</label><input id="dob" type="date" min="1900-01-01" max="2024-12-31"></div><p class="muted" style="font-size:.9rem">Rien n’est envoyé : le calcul se fait dans votre navigateur.</p></div>
+    <div class="panel" id="dob-out" aria-live="polite"><p class="muted">Choisissez une date pour voir le résultat.</p></div>
+  </div>
+  <h2>Toutes les années</h2>
+  <div class="chips">{% for y in ys|reverse %}<a class="chip" href="{{ url('annee/' ~ y ~ '/') }}">{{ y }}</a>{% endfor %}</div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/tools.js') }}" defer></script>{% endblock %}

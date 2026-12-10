@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Test avec le nom','test-nom/')]) }}
+<div class="wrap section">
+  <h1>Ça sonne bien avec votre nom ?</h1>
+  <p class="lead">Testez un prénom avec votre nom de famille : initiales, rythme, enchaînement des sons.</p>
+  <div class="tool">
+    <div class="panel"><div class="field"><label for="t-p">Prénom</label><input id="t-p" type="text" placeholder="Camille" autocomplete="off"></div><div class="field"><label for="t-n">Nom de famille</label><input id="t-n" type="text" placeholder="Durand" autocomplete="off"></div></div>
+    <div class="panel" id="t-out" aria-live="polite"><p class="muted">Remplissez les deux champs.</p></div>
+  </div>
+  <p class="muted">Ce test repère des points d’attention (initiales, voyelles qui se heurtent, rimes) : l’oreille reste juge.</p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/tools.js') }}" defer></script>{% endblock %}

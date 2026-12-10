@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Comparer','comparer/')]) }}
+<div class="wrap section">
+  <h1>Comparer des prénoms</h1>
+  <p class="lead">Ajoutez jusqu’à 5 prénoms pour voir leurs courbes depuis 1900.</p>
+  {{ m.finder('Ajouter un prénom…') }}
+  <div class="picker" id="picked" aria-live="polite"></div>
+  <div class="panel" style="margin-top:1rem">
+    <div class="chips" style="margin-bottom:.6rem"><button type="button" class="chip on" data-mode="share" aria-pressed="true">Part des naissances</button><button type="button" class="chip" data-mode="count" aria-pressed="false">Nombre de naissances</button></div>
+    <div id="cmp-chart"><p class="muted">Ajoutez un prénom pour commencer.</p></div>
+    <div class="legend" id="cmp-legend"></div>
+  </div>
+  <h2>Côte à côte</h2>
+  <div class="cmpwrap" tabindex="0" role="region" aria-label="Comparaison détaillée, faire défiler horizontalement sur petit écran"><div id="cmp-grid" class="cmpgrid"><p class="muted">Ajoutez des prénoms pour les comparer ligne par ligne : origine, sens, numérologie, pierre, popularité.</p></div></div>
+  <p><button type="button" class="btn" id="cmp-share">Copier le lien de cette comparaison</button></p>
+  {{ m.partner('comparer') }}
+  {{ m.ad('milieu_contenu') }}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/compare.js') }}" defer></script>{% endblock %}

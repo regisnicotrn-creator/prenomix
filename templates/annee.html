@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Par année','annee/'),(y|string,'annee/' ~ y ~ '/')]) }}
+<div class="wrap section">
+  <h1>Les prénoms de {{ y }}</h1>
+  <p class="lead">{{ tot|nb }} naissances recensées en {{ y }}. Voici les 30 prénoms de filles et de garçons les plus donnés.</p>
+  <div class="chips" style="margin-bottom:1rem">{% if prev %}<a class="chip" href="{{ url('annee/' ~ prev ~ '/') }}">← {{ prev }}</a>{% endif %}{% if nxt %}<a class="chip" href="{{ url('annee/' ~ nxt ~ '/') }}">{{ nxt }} →</a>{% endif %}<a class="chip on" href="{{ url('annee/') }}">Choisir une autre année</a></div>
+  <div class="cols">
+    {% for key, titre, cls in [('F','Filles','girl'),('M','Garçons','boy')] %}
+    <section class="panel"><h2 style="margin:0 0 .8rem;font-size:1.5rem">{{ titre }}</h2>
+      <div class="bars">
+        {% set mx = rows[key][0].share %}
+        {% for r in rows[key] %}<div class="bar {{ cls }}"><b class="num">{{ r.rank }}</b><span>{% if r.s %}<a href="{{ pname_url(r.s) }}">{{ r.d }}</a>{% else %}{{ r.d }}{% endif %}</span><div class="tr"><div class="fi" style="width:{{ (r.share / mx * 100)|round(1) }}%"></div></div><em class="num">{{ r.v|nb }}</em></div>{% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+  {{ m.ad('milieu_contenu') }}
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Mon espace','mon-espace/')]) }}
+<div class="wrap section">
+  <h1>Mon espace</h1>
+  <p class="lead">Vos favoris, vos listes, vos recherches et vos résultats.</p>
+  <div id="auth-off" class="callout" hidden>Le compte n’est pas disponible pour l’instant. Vos favoris et résultats restent enregistrés sur cet appareil.</div>
+  <div id="auth-in" class="acc-bar" hidden>
+    <div class="who"><span class="av" id="acc-av" aria-hidden="true">P</span><p><b id="acc-mail"></b><br><small>Compte actif : vos choix se synchronisent entre vos appareils.</small></p></div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button type="button" class="btn ghost small" id="acc-sync">{{ m.ico('cloud') }} Synchroniser</button><button type="button" class="btn small" id="acc-logout">{{ m.ico('logout') }} Se déconnecter</button></div>
+  </div>
+  <div id="auth-out" class="panel" hidden>
+    <h2 style="margin:0 0 .3rem;font-size:1.4rem">{{ m.ico('cloud') }} Créez votre compte gratuit</h2>
+    <p class="muted" style="margin:0 0 1rem">Retrouvez vos favoris, listes, résultats et archives sur tous vos appareils. Pas de mot de passe à retenir : on vous envoie un lien de confirmation.</p>
+    <div class="auth-grid">
+      <form class="auth-form" id="mail-form" novalidate>
+        <label for="mail-in">Votre adresse e-mail</label>
+        <input id="mail-in" type="email" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr" required maxlength="254">
+        <input type="text" name="website" id="mail-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <button type="submit" class="btn" id="mail-go">{{ m.ico('mail') }} Recevoir mon lien de connexion</button>
+        <p class="form-msg" id="mail-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="auth-form" id="g-wrap" hidden>
+        <label>Ou continuez avec Google</label>
+        <div id="g-btn" class="g-btn"></div>
+        <p class="muted" style="margin:0;font-size:.9rem">Nous recevons uniquement votre adresse e-mail.</p>
+      </div>
+    </div>
+    <p class="muted" style="margin:1rem 0 0;font-size:.9rem">En créant un compte, vous acceptez la <a href="{{ url('confidentialite/') }}">politique de confidentialité</a>. Le compte est facultatif : sans lui, tout reste enregistré sur cet appareil.</p>
+  </div>
+  <div class="tabs" role="tablist" id="tabs">
+    <button type="button" role="tab" data-t="fav" aria-selected="true">{{ m.ico('heart') }} Favoris <span id="c-fav"></span></button>
+    <button type="button" role="tab" data-t="lists" aria-selected="false">Mes listes</button>
+    <button type="button" role="tab" data-t="search" aria-selected="false">Recherches</button>
+    <button type="button" role="tab" data-t="res" aria-selected="false">Résultats</button>
+    <button type="button" role="tab" data-t="arch" aria-selected="false">{{ m.ico('archive') }} Archives <span id="c-arch"></span></button>
+    <button type="button" role="tab" data-t="save" aria-selected="false">Sauvegarde</button>
+    <button type="button" role="tab" data-t="account" aria-selected="false">Compte et données</button>
+  </div>
+  <section data-p="fav">
+    <p id="fav-empty" class="callout" hidden>Aucun favori pour l’instant. Touchez le ♥ d’un prénom pour le retrouver ici. <a href="{{ url('explorer/') }}">Explorer les prénoms</a></p>
+    <ul class="namegrid" id="fav-list"></ul>
+    <p><a class="btn" id="fav-compare" href="#" hidden>Comparer mes favoris</a> <button type="button" class="btn ghost" id="fav-arch" hidden>{{ m.ico('archive') }} Archiver ma sélection</button> <button type="button" class="btn ghost" id="fav-clear" hidden>Tout retirer</button></p>
+    {{ m.partner('favoris') }}
+  </section>
+  <section data-p="lists" hidden>
+    <p>Rangez vos prénoms dans des listes : « Finalistes », « Prénoms de papa », « Pour un garçon »…</p>
+    <div class="codebox"><input id="l-name" placeholder="Nom de la nouvelle liste" maxlength="40"><button type="button" class="btn" id="l-add">Créer la liste</button></div>
+    <div id="l-out"></div>
+  </section>
+  <section data-p="search" hidden>
+    <p>Les recherches enregistrées depuis <a href="{{ url('explorer/') }}">l’explorateur</a>.</p>
+    <div id="s-out"></div>
+  </section>
+  <section data-p="res" hidden><div id="r-out"></div></section>
+  <section data-p="arch" hidden>
+    <p>Gardez une photo de vos choix à un instant donné (favoris, quiz, partie à deux, duel) sans qu’elle change ensuite. Les archives suivent votre compte si vous êtes connecté·e.</p>
+    <div id="a-out"></div>
+  </section>
+  <section data-p="save" hidden>
+    <div class="panel">
+      <h2 style="margin:0 0 .5rem;font-size:1.3rem">Sauvegarder ou transférer</h2>
+      <p>Téléchargez un fichier avec tout votre espace, puis importez-le sur un autre appareil. Avec un compte, la synchronisation est automatique ; la sauvegarde reste utile comme copie de sécurité.</p>
+      <p><button type="button" class="btn" id="exp">Télécharger ma sauvegarde</button> <label class="btn ghost" style="cursor:pointer">Importer une sauvegarde<input type="file" id="imp" accept="application/json" hidden></label></p>
+    </div>
+  </section>
+  <section data-p="account" hidden>
+    <div class="panel">
+      <h2 style="margin:0 0 .5rem;font-size:1.3rem">Votre espace</h2>
+      <p id="acc-sum" class="muted">…</p>
+      <p><label class="cmpbox"><input type="checkbox" id="optout"> Ne pas compter mes visites (mesure d’audience anonyme désactivée sur cet appareil)</label></p>
+      <p id="acc-note">Sans compte, rien n’est envoyé sur nos serveurs : tout reste dans ce navigateur. Avec un compte, seuls vos favoris, listes, résultats et archives sont enregistrés, avec votre adresse e-mail.</p>
+    </div>
+    <div class="acc-grid">
+      <div class="panel">
+        <h3 style="margin:0 0 .4rem">Se déconnecter</h3>
+        <p id="logout-txt">Pour un ordinateur partagé : on télécharge d’abord une sauvegarde de votre espace, puis on le retire de cet appareil.</p>
+        <p><button type="button" class="btn" id="logout">{{ m.ico('logout') }} Me déconnecter</button></p>
+      </div>
+      <div class="panel danger">
+        <h3 style="margin:0 0 .4rem">Supprimer mon compte et mes données</h3>
+        <p id="delete-txt">Efface définitivement tout : favoris, listes, recherches, résultats, archives, identifiant de mesure d’audience, choix de cookies et copies hors ligne. Si vous avez un compte, il est aussi supprimé de nos serveurs. Aucune sauvegarde n’est conservée.</p>
+        <p><button type="button" class="btn danger-btn" id="delete-all">{{ m.ico('trash') }} Supprimer mon compte et mes données</button></p>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('js/espace.js') }}" defer></script>{% endblock %}

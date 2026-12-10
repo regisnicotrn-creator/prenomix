@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% import "_m.html" as m with context %}
+{% block main %}
+{{ m.crumbs([('Accueil',''),('Listes','liste/'),('Initiale ' ~ L,'initiale/' ~ L|lower ~ '/')]) }}
+<div class="wrap section">
+  <h1>Prénoms commençant par {{ L }}</h1>
+  <p class="lead">Les plus donnés ces dernières années, filles et garçons.</p>
+  <div class="chips" style="margin-bottom:1rem">{% for l in letters %}<a class="chip {{ 'on' if l == L }}" href="{{ url('initiale/' ~ l|lower ~ '/') }}">{{ l }}</a>{% endfor %}</div>
+  {% if fil %}<h2>Filles</h2>{{ m.list(fil) }}{% endif %}
+  {{ m.ad('milieu_contenu') }}
+  {% if gar %}<h2>Garçons</h2>{{ m.list(gar) }}{% endif %}
+</div>
+{% endblock %}
