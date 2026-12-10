@@ -15,6 +15,7 @@ DIST = ROOT / "dist"
 TODAY = date.today().isoformat()
 sys.path.insert(0, str(ROOT / "content"))
 from fiches import F as FICHES  # noqa: E402
+from fete_jour import FJ as FETE_JOUR  # noqa: E402
 
 Y0, Y1 = 1900, 2024
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
@@ -225,6 +226,14 @@ def main():
         if f.get("f") and key in by_slug and by_slug[key]["s"] in out_slugs:
             dd, mm = f["f"][0].split("-"); fetes[f"{mm}-{dd}"].append(by_slug[key]["d"])
     wjs("fetes", fetes)
+    fj = {}
+    for k, v in FETE_JOUR.items():
+        links = []
+        for nm in v["n"]:
+            sl = slugify(nm)
+            links.append([nm, sl, 1 if sl in out_slugs else 0] if sl in by_slug else [nm, "", 0])
+        fj[k] = {"t": v["t"], "l": v["l"], "n": links}
+    wjs("fete-jour", fj)
     wjs("fiches", {k: [f.get("s", ""), fete_fr(f["f"][0]) if f.get("f") else "", f.get("o", "")] for k, f in FICHES.items() if k in by_slug and k in out_slugs})
     tops = {}
     for k in range(0, Y1 - Y0 + 1):

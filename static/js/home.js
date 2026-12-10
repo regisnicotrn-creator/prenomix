@@ -25,3 +25,16 @@
     });
   });
 })();
+
+/* Fête du jour : calendrier des prénoms fêtés (date du navigateur). */
+(function () {
+  'use strict';
+  var box = document.getElementById('fete-day'), txt = document.getElementById('fete-txt'); if (!box || !txt || !window.PX) return;
+  PX.load('fete-jour').then(function (d) {
+    var t = new Date(), k = ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2), f = d && d[k]; if (!f) return;
+    var links = f.n.map(function (n) { return n[1] ? '<a href="' + (n[2] ? PX.url('prenom/' + n[1] + '/') : PX.url('nom/') + '?p=' + n[1]) + '">' + PX.esc(n[0]) + '</a>' : PX.esc(n[0]); });
+    txt.innerHTML = '<b>Fête du jour</b> : ' + (f.l ? PX.esc(f.l) + (links.length ? ' · bonne fête aux ' : '') : 'bonne fête aux ') + (links.length ? links.join(', ') : '');
+    if (!links.length && !f.l) txt.innerHTML = '<b>Fête du jour</b> : ' + PX.esc(f.t);
+    box.hidden = false;
+  }).catch(function () {});
+})();

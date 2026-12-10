@@ -2,7 +2,10 @@
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var KEY = 'px:game', DUO = 'px:duo', S = PX.store.get(KEY, { liked: [], stars: [], seen: [] }), names = null, mode = 'duo', area = $('#game-area'), btns = $('#swipe-btns');
-  var flt = { g: [], ra: [] }, deck = [], idx = 0, cur = null, duo = null, curCode = null, ans = [];
+  var flt = { g: [], ra: [] }, deck = [], idx = 0, cur = null, duo = null, curCode = null, ans = [], hist = [], busy = false, total = 0, done = 0;
+  var SIZES = [10, 20, 30, 50, 100, 150], SEC = 8;
+  function mins(n) { var m = Math.max(1, Math.round(n * SEC / 60)); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60 ? (m % 60) + ' min' : ''); }
+  function progText(i, t) { return 'Prénom ' + i + ' sur ' + t + ' · encore environ ' + mins(Math.max(0, t - i + 1)); }
   S.liked = S.liked || []; S.stars = S.stars || []; S.seen = S.seen || [];
   function saveSolo() { PX.store.set(KEY, S); }
   /* ---------- encodage ---------- */
@@ -33,39 +36,60 @@
       '<div class="art"><span class="gtag">' + PX.ico(GI[o.g]) + g[0] + '</span><img src="' + PX.avatar(o) + '" alt="" width="154" height="154"></div>' +
       '<div class="body">' + PX.blocks(o.d, o.d.length > 9 ? 'md' : 'lg') +
       '<div class="facts-r"><span>' + PX.ico(ti[0]) + ti[1] + '</span><span>' + PX.ico('num') + 'Chiffre ' + o.nu + '</span>' + (nd ? '<span>' + PX.ico('gem') + PX.esc(nd.p) + '</span>' : '') + (o.or ? '<span>' + PX.ico('globe') + PX.esc(o.or.charAt(0).toUpperCase() + o.or.slice(1)) + '</span>' : '') + '<span>' + PX.RA[o.ra] + '</span></div>' +
-      '<p class="muted num" style="margin:0;font-size:.92rem">' + PX.nb(o.n) + ' naissances depuis 1900 · sommet en ' + o.pk + '</p><a href="' + PX.pageUrl(o) + '" target="_blank" rel="noopener">Voir la fiche</a></div></div>';
+      '<p class="muted num" style="margin:0;font-size:.92rem">' + PX.nb(o.n) + ' naissances depuis 1900 · sommet en ' + o.pk + '</p><a class="card-link" href="' + PX.pageUrl(o) + '" target="_blank" rel="noopener">' + PX.ico('book') + 'Voir la fiche<span class="sr-only"> (s’ouvre dans un nouvel onglet)</span></a></div></div>';
   }
   function next() {
     if (mode === 'duo') {
       if (idx >= deck.length) return endDuo();
-      cur = deck[idx]; $('#duo-prog').hidden = false; $('#duo-prog').textContent = 'Prénom ' + (idx + 1) + ' sur ' + deck.length;
-    } else { cur = deck.shift(); $('#duo-prog').hidden = true; }
-    if (!cur) { area.innerHTML = '<div class="panel" style="text-align:center"><h2 style="margin:0 0 .5rem">Fin de la pile !</h2><p>Vous avez ' + S.liked.length + ' prénom(s) dans votre liste. Changez les réglages pour de nouvelles cartes, ou revoyez tous les prénoms.</p><p><button type="button" class="btn" id="again-solo">↺ Revoir tous les prénoms</button></p></div>'; btns.hidden = true; var ag = $('#again-solo'); if (ag) ag.onclick = function () { S.seen = []; saveSolo(); $('#g-start').click(); }; return; }
+      cur = deck[idx]; $('#duo-prog').hidden = false; $('#duo-prog').textContent = progText(idx + 1, deck.length);
+    } else { cur = deck.shift(); if (cur) { $('#duo-prog').hidden = false; $('#duo-prog').textContent = progText(done + 1, total); } else $('#duo-prog').hidden = true; }
+    $('#b-back').disabled = mode === 'duo' ? idx <= 0 : !hist.length;
+    if (!cur) { area.innerHTML = '<div class="panel" style="text-align:center"><h2 style="margin:0 0 .5rem">Fin de la pile !</h2><p>Vous avez ' + S.liked.length + ' prénom(s) dans votre liste. Changez les réglages pour de nouvelles cartes, ou revoyez tous les prénoms.</p><p><button type="button" class="btn" id="again-solo">↺ Revoir tous les prénoms</button> ' + (hist.length ? '<button type="button" class="btn ghost" id="back-solo">' + PX.ico('undo') + ' Revenir au dernier prénom</button>' : '') + '</p></div>'; btns.hidden = true; var bs = $('#back-solo'); if (bs) bs.onclick = back; var ag = $('#again-solo'); if (ag) ag.onclick = function () { S.seen = []; saveSolo(); $('#g-start').click(); }; return; }
     area.innerHTML = '<div class="deck">' + cardHtml(cur) + '</div>'; btns.hidden = false; drag($('#card'));
   }
   function decide(kind) {
-    if (!cur) return; var el = $('#card');
+    if (!cur || busy) return; var el = $('#card'); busy = true;
+    if (mode === 'solo') { hist.push({ o: cur, kind: kind, l: S.liked.indexOf(cur.s) >= 0, st: S.stars.indexOf(cur.s) >= 0 }); done++; }
     if (mode === 'duo') { ans[idx] = kind === 'no' ? 0 : kind === 'yes' ? 1 : 2; idx++; PX.store.set(DUO, { code: curCode, ans: ans, idx: idx }); }
     else { S.seen.push(cur.s); if (kind !== 'no') { if (S.liked.indexOf(cur.s) < 0) S.liked.push(cur.s); if (kind === 'star' && S.stars.indexOf(cur.s) < 0) S.stars.push(cur.s); } saveSolo(); renderList(); }
     if (el) { el.style.transition = 'transform .25s, opacity .25s'; el.style.transform = 'translateX(' + (kind === 'no' ? -140 : 140) + '%) rotate(' + (kind === 'no' ? -18 : 18) + 'deg)'; el.style.opacity = '0'; }
-    cur = null; setTimeout(next, 220);
+    cur = null; setTimeout(function () { busy = false; next(); }, 220);
+  }
+  var LBL = ['Je passe', 'J’aime', 'Coup de cœur'];
+  function back() {
+    if (busy) return;
+    if (mode === 'duo') {
+      if (idx <= 0) return; idx--; PX.store.set(DUO, { code: curCode, ans: ans, idx: idx }); cur = null; $('#duo-end').hidden = true; next();
+      PX.toast('Votre choix précédent : ' + LBL[ans[idx] || 0] + '. Vous pouvez le changer.');
+    } else {
+      var h = hist.pop(); if (!h) return; var k = S.seen.lastIndexOf(h.o.s); if (k >= 0) S.seen.splice(k, 1);
+      if (!h.l) S.liked = S.liked.filter(function (x) { return x !== h.o.s; }); if (!h.st) S.stars = S.stars.filter(function (x) { return x !== h.o.s; });
+      saveSolo(); renderList(); if (cur) deck.unshift(cur); deck.unshift(h.o); done = Math.max(0, done - 1); cur = null; next();
+      PX.toast('Votre choix précédent : ' + (h.kind === 'no' ? LBL[0] : h.kind === 'yes' ? LBL[1] : LBL[2]) + '. Vous pouvez le changer.');
+    }
   }
   function drag(el) {
     var x0 = null, dx = 0, y = $('.stamp.y', el), n = $('.stamp.n', el);
-    el.addEventListener('pointerdown', function (e) { x0 = e.clientX; el.setPointerCapture(e.pointerId); el.style.transition = 'none'; });
+    el.addEventListener('pointerdown', function (e) { if (e.target.closest('a, button')) return; x0 = e.clientX; el.setPointerCapture(e.pointerId); el.style.transition = 'none'; });
     el.addEventListener('pointermove', function (e) { if (x0 === null) return; dx = e.clientX - x0; el.style.transform = 'translateX(' + dx + 'px) rotate(' + dx / 18 + 'deg)'; y.style.opacity = Math.max(0, dx / 100); n.style.opacity = Math.max(0, -dx / 100); });
     el.addEventListener('pointerup', function () { if (x0 === null) return; var d = dx; x0 = null; dx = 0; if (d > 100) decide('yes'); else if (d < -100) decide('no'); else { el.style.transition = 'transform .2s'; el.style.transform = ''; y.style.opacity = n.style.opacity = 0; } });
   }
-  $('#b-yes').addEventListener('click', function () { decide('yes'); }); $('#b-no').addEventListener('click', function () { decide('no'); }); $('#b-star').addEventListener('click', function () { decide('star'); });
-  document.addEventListener('keydown', function (e) { if (!cur || /input|select|textarea/i.test(e.target.tagName)) return; if (e.key === 'ArrowRight') decide('yes'); if (e.key === 'ArrowLeft') decide('no'); if (e.key === 'ArrowUp') { e.preventDefault(); decide('star'); } });
+  $('#b-yes').addEventListener('click', function () { decide('yes'); }); $('#b-no').addEventListener('click', function () { decide('no'); }); $('#b-star').addEventListener('click', function () { decide('star'); }); $('#b-back').addEventListener('click', back);
+  document.addEventListener('keydown', function (e) { if (!cur || /input|select|textarea/i.test(e.target.tagName)) return; if (e.key === 'ArrowRight') decide('yes'); if (e.key === 'ArrowLeft') decide('no'); if (e.key === 'ArrowUp') { e.preventDefault(); decide('star'); } if (e.key === 'ArrowDown') { e.preventDefault(); back(); } });
   /* ---------- réglages ---------- */
+  (function () {
+    var sel = $('#g-n'), hint = $('#g-n-hint');
+    sel.innerHTML = SIZES.map(function (n) { return '<option value="' + n + '"' + (n === 30 ? ' selected' : '') + '>' + n + ' prénoms · environ ' + mins(n) + '</option>'; }).join('');
+    function upd() { hint.textContent = 'En comptant environ ' + SEC + ' secondes par prénom. Vous pouvez arrêter quand vous voulez : vos choix sont gardés.'; }
+    sel.addEventListener('change', upd); upd();
+  })();
   $$('#game-filters .chips').forEach(function (grp) {
     grp.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var on = b.getAttribute('aria-pressed') === 'true'; $$('button', grp).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', on ? 'false' : 'true'); flt[grp.dataset.group] = on ? [] : [b.dataset.v]; });
   });
   function setMode(m) {
     mode = m; $$('#modes button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.m === m ? 'true' : 'false'); });
     $('#gf-title').textContent = m === 'duo' ? 'Créer une partie à deux' : 'Réglages du jeu'; $('#g-start').textContent = m === 'duo' ? 'Créer la partie' : 'Commencer';
-    $('#f-size').hidden = m !== 'duo'; $('#solo-list').hidden = m !== 'solo'; $('#duo-share').hidden = true; $('#duo-end').hidden = true; $('#tool').hidden = false;
+    $('#solo-list').hidden = m !== 'solo'; $('#duo-share').hidden = true; $('#duo-end').hidden = true; $('#tool').hidden = false;
     area.innerHTML = ''; btns.hidden = true; cur = null; $('#duo-prog').hidden = true; if (m === 'solo') renderList();
   }
   $$('#modes button').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.m); }); });
@@ -74,7 +98,7 @@
     if (mode === 'solo') {
       var f = filtersNow(); deck = pool(f).filter(function (o) { return S.seen.indexOf(o.s) < 0; });
       for (var i = deck.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
-      deck = deck.slice(0, 150); next(); area.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+      deck = deck.slice(0, +$('#g-n').value || 30); total = deck.length; done = 0; hist = []; busy = false; next(); area.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
     }
     $('#duo-end').hidden = true; $('#common').innerHTML = ''; area.innerHTML = ''; btns.hidden = true;
     var d = filtersNow(); d.n = +$('#g-n').value; d.seed = Math.floor(Math.random() * 1e6); d.v = names.length;
@@ -85,6 +109,19 @@
   });
   $('#copy-link').addEventListener('click', function () { copy($('#share-link').value, 'Lien copié : envoyez-le à votre partenaire'); });
   $('#play-now').addEventListener('click', function () { startDuo(curCode, true); area.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  var MSG = {
+    invite: ['Choisissons le prénom de notre bébé', 'Je te propose un petit jeu pour choisir un prénom : chacun joue de son côté, et on découvre à la fin nos coups de cœur en commun. Ouvre ce lien :'],
+    result: ['Notre partie de prénoms : mon résultat', 'J’ai fini notre partie de prénoms. Quand tu auras fini la même partie, ouvre ce lien pour voir nos prénoms en commun :']
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-share]'); if (!b) return;
+    var what = b.dataset.for, url = what === 'invite' ? $('#share-link').value : $('#my-code').value, m = MSG[what]; if (!url) return;
+    if (b.dataset.share === 'sms') location.href = 'sms:?&body=' + encodeURIComponent(m[1] + '\n' + url);
+    else if (b.dataset.share === 'mail') location.href = 'mailto:?subject=' + encodeURIComponent(m[0]) + '&body=' + encodeURIComponent(m[1] + '\n\n' + url);
+    else if (navigator.share) navigator.share({ title: m[0], text: m[1], url: url }).catch(function () {});
+    if (window.PX && PX.track) PX.track('partage_' + b.dataset.share);
+  });
+  if (!navigator.share) $$('[data-share="native"]').forEach(function (x) { x.hidden = true; });
   function copy(t, msg) { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { PX.toast(msg); }); else PX.toast(t); }
   /* ---------- partie à deux ---------- */
   function startDuo(code, play) {
@@ -98,7 +135,7 @@
   }
   function myCode() { var b = []; for (var i = 0; i < deck.length; i += 4) { var v = 0; for (var k = 0; k < 4; k++) v |= (ans[i + k] || 0) << (k * 2); b.push(v); } return curCode + '.' + bytes64(b); }
   function endDuo() {
-    btns.hidden = true; area.innerHTML = '<div class="panel" style="text-align:center"><h2 style="margin:0">Bravo, c’est terminé !</h2></div>'; $('#duo-prog').hidden = true; $('#duo-share').hidden = true;
+    btns.hidden = true; area.innerHTML = '<div class="panel" style="text-align:center"><h2 style="margin:0">Bravo, c’est terminé !</h2><p style="margin:.6rem 0 0"><button type="button" class="btn ghost small" id="back-end">' + PX.ico('undo') + ' Revenir au dernier prénom</button></p></div>'; var be = $('#back-end'); if (be) be.onclick = back; $('#duo-prog').hidden = true; $('#duo-share').hidden = true;
     $('#my-code').value = location.origin + location.pathname + '#r=' + myCode(); $('#duo-end').hidden = false; $('#duo-end').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   $('#replay').addEventListener('click', function () { ans = []; idx = 0; PX.store.set(DUO, { code: curCode, ans: [], idx: 0 }); $('#duo-end').hidden = true; $('#common').innerHTML = ''; next(); area.scrollIntoView({ behavior: 'smooth', block: 'center' }); });

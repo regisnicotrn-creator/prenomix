@@ -272,7 +272,7 @@ a.cube:hover { transform: translateY(-3px) rotate(0deg); }
 .logo .lw { display: inline-flex; }
 .logo .lw b { display: inline-block; padding: 0 .04em; border-radius: 6px; font-weight: 900; }
 @media (prefers-reduced-motion: no-preference) {
-  .logo:hover .lw b, .logo:focus-visible .lw b { animation: lcube .28s ease backwards; animation-delay: calc(var(--i) * .28s); }
+  .logo:hover .lw b, .logo:focus-visible .lw b { animation: lcube .22s ease backwards; animation-delay: calc(var(--i) * .17s); }
   @keyframes lcube { 0%, 100% { background: transparent; transform: none; box-shadow: none; } 15%, 85% { background: var(--c); color: #1d1740; transform: rotate(var(--r)) translateY(-2px); box-shadow: 0 3px 0 rgba(29, 23, 64, .85); } }
 }
 .nh { margin: 1rem 0 .4rem; font-size: 1.05rem; }

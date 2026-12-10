@@ -4,10 +4,11 @@
 <section class="hero"><div class="wrap">
  <div class="hero-b">
   <div class="main">
-    <h1>Le prénom qui lui ressemble, <em>choisissez-le avec les vrais chiffres.</em></h1>
-    <p class="lead">{{ nnames|nb }} prénoms : popularité depuis 1900, origine, fête, numérologie et pierre. Seul ou à deux, faites défiler jusqu’au coup de cœur.</p>
+    <h1>Trouvez le prénom idéal pour votre bébé, <em>seul ou à deux.</em></h1>
+    <p class="lead">{{ nnames|nb }} prénoms avec les vrais chiffres de l’Insee : popularité depuis 1900, origine, fête, numérologie et pierre. Faites défiler, gardez vos coups de cœur, puis découvrez ceux que vous partagez avec votre partenaire.</p>
     {{ m.finder('Chercher un prénom') }}
     <div class="chips"><a class="chip girl" href="{{ url('liste/filles-populaires/') }}">Fille</a><a class="chip boy" href="{{ url('liste/garcons-populaires/') }}">Garçon</a><a class="chip mix" href="{{ url('liste/mixtes/') }}">Mixte</a><a class="chip" href="{{ url('liste/rares-filles/') }}">Rare</a><a class="chip" href="{{ url('liste/composes/') }}">Composé</a><a class="chip" href="{{ url('liste/en-hausse/') }}">En hausse</a></div>
+    <p class="fete-day" id="fete-day" hidden>{{ m.ico('cake') }} <span id="fete-txt"></span></p>
     <ul class="trust"><li>{{ m.ico('shield') }} Données officielles Insee</li><li>{{ m.ico('check') }} Gratuit, sans compte obligatoire</li><li>{{ m.ico('duo') }} Fait pour décider à deux</li></ul>
   </div>
   <div class="stage" aria-label="Prénom du jour">
